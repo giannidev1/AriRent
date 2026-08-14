@@ -1,0 +1,751 @@
+{
+  "edition_date": "August 14, 2026",
+  "generated_at": "2026-08-14 11:03 UTC",
+  "next_edition": "August 15, 2026",
+  "stats": {
+    "sources_ok": 15,
+    "sources_total": 15,
+    "items_total": 240
+  },
+  "highlights": [
+    {
+      "title": "Global Switch breaks ground on second Madrid data center",
+      "url": "https://www.datacenterdynamics.com/en/news/global-switch-breaks-ground-on-second-madrid-data-center/",
+      "summary": "Madrid 2 to add 56MW of capacity",
+      "source": "Data Center Dynamics",
+      "date": "Aug 14, 2026",
+      "tags": [
+        "data center",
+        "breaks ground",
+        "mw"
+      ],
+      "highlighted": true
+    },
+    {
+      "title": "RWE nears completion on two data center deals",
+      "url": "https://www.datacenterdynamics.com/en/news/rwe-nears-completion-on-two-data-center-deals/",
+      "summary": "Plans total net investments of €42 billion from 2026 to 2031 to meet skyrocketing demand",
+      "source": "Data Center Dynamics",
+      "date": "Aug 13, 2026",
+      "tags": [
+        "data center",
+        "invest",
+        "billion"
+      ],
+      "highlighted": true
+    },
+    {
+      "title": "Balfour Beatty bullish on aviation, data centers in US",
+      "url": "https://www.constructiondive.com/news/balfour-beatty-aviation-data-centers-us-earnings/827784/",
+      "summary": "U.S. construction, a recent thorn in the side of the London-based builder, returned to profitability in first-half 2026 earnings.",
+      "source": "Construction Dive",
+      "date": "Aug 13, 2026",
+      "tags": [
+        "data center",
+        "construction",
+        "build"
+      ],
+      "highlighted": true
+    },
+    {
+      "title": "Construction backlog plummeted to lowest level since January",
+      "url": "https://www.constructiondive.com/news/construction-backlog-plummeted-lowest-level-since-january/827692/",
+      "summary": "Data center strength in July masked “the depth of this weakness” around bookings for contractors, said Anirban Basu, chief economist at Associated Builders and Contractors.",
+      "source": "Construction Dive",
+      "date": "Aug 12, 2026",
+      "tags": [
+        "data center",
+        "construction",
+        "build"
+      ],
+      "highlighted": true
+    },
+    {
+      "title": "[Notice] Request for Public Comments on the Proposed Implementation of Duties on Additional Aluminum, Steel, and Copper Derivative Articles Under Section 232",
+      "url": "https://www.federalregister.gov/documents/2026/08/06/2026-15961/request-for-public-comments-on-the-proposed-implementation-of-duties-on-additional-aluminum-steel",
+      "summary": "This notice requests public comments on a proposal to include 14 additional derivative articles within the scope of the Section 232 duties on steel, aluminum, and copper: aluminum powder; brass-wind musical instruments and their parts and accessories; parts…",
+      "source": "Federal Register — Section 232 steel/aluminum",
+      "date": "Aug 6, 2026",
+      "tags": [
+        "steel",
+        "section 232",
+        "aluminum"
+      ],
+      "highlighted": true
+    },
+    {
+      "title": "Sociable: Meta partners with North America’s Building Trades Unions",
+      "url": "https://www.constructiondive.com/news/meta-partners-NABTU-trades-construction-data-centers/827786/",
+      "summary": "A new training program is designed to support skilled workers across the U.S. even as community sentiment about data center development has soured.",
+      "source": "Construction Dive",
+      "date": "Aug 13, 2026",
+      "tags": [
+        "data center",
+        "build"
+      ],
+      "highlighted": true
+    },
+    {
+      "title": "‘Zero-impact’ data center announced for Florence, Italy",
+      "url": "https://www.datacenterdynamics.com/en/news/zero-impact-data-center-announced-for-florence-italy/",
+      "summary": "The facility will form part of a renewable energy hub planned for the southeast of the city",
+      "source": "Data Center Dynamics",
+      "date": "Aug 13, 2026",
+      "tags": [
+        "data center",
+        "facility"
+      ],
+      "highlighted": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "rules",
+      "title": "What changed in the rules",
+      "dek": "New OSHA / EPA / PHMSA filings, NFPA code cycles and state-plan moves. Watch the rule and you see the order months early.",
+      "entries": [
+        {
+          "title": "[Proposed Rule] Benzene",
+          "url": "https://www.federalregister.gov/documents/2026/07/28/2026-15227/benzene",
+          "summary": "OSHA is providing an additional comment period to allow interested persons to comment on OSHA's proposal to revise the Benzene standard. Following consideration of the rulemaking by OSHA's Advisory Committee on Construction Safety and Health (ACCSH), OSHA is…",
+          "source": "Federal Register — OSHA",
+          "date": "Jul 28, 2026",
+          "tags": [
+            "osha",
+            "rulemaking",
+            "proposed rule",
+            "comment period"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "[Proposed Rule] Methylene Chloride",
+          "url": "https://www.federalregister.gov/documents/2026/07/22/2026-14854/methylene-chloride",
+          "summary": "OSHA is providing an additional comment period to allow interested people to comment on OSHA's proposal to revise the Methylene Chloride standard. Following consideration of the rulemaking by OSHA's Advisory Committee on Construction Safety and Health…",
+          "source": "Federal Register — OSHA",
+          "date": "Jul 22, 2026",
+          "tags": [
+            "osha",
+            "rulemaking",
+            "proposed rule",
+            "comment period"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "[Proposed Rule] Vinyl Chloride",
+          "url": "https://www.federalregister.gov/documents/2026/07/22/2026-14853/vinyl-chloride",
+          "summary": "OSHA is providing an additional comment period to allow interested people to comment on OSHA's proposal to revise the Vinyl Chloride standard. Following consideration of the rulemaking by OSHA's Advisory Committee on Construction Safety and Health (ACCSH)…",
+          "source": "Federal Register — OSHA",
+          "date": "Jul 22, 2026",
+          "tags": [
+            "osha",
+            "rulemaking",
+            "proposed rule",
+            "comment period"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "[Proposed Rule] Methylenedianiline",
+          "url": "https://www.federalregister.gov/documents/2026/07/22/2026-14852/methylenedianiline",
+          "summary": "OSHA is providing an additional comment period to allow interested people to comment on OSHA's proposal to revise the Methylenedianiline standards. Following consideration of the rulemaking by OSHA's Advisory Committee on Construction Safety and Health…",
+          "source": "Federal Register — OSHA",
+          "date": "Jul 22, 2026",
+          "tags": [
+            "osha",
+            "rulemaking",
+            "proposed rule",
+            "comment period"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "[Proposed Rule] Lead",
+          "url": "https://www.federalregister.gov/documents/2026/07/22/2026-14851/lead",
+          "summary": "OSHA is providing an additional comment period to allow interested people to comment on OSHA's proposal to revise the Lead standards. Following consideration of the rulemaking by OSHA's Advisory Committee on Construction Safety and Health (ACCSH), OSHA is…",
+          "source": "Federal Register — OSHA",
+          "date": "Jul 22, 2026",
+          "tags": [
+            "osha",
+            "rulemaking",
+            "proposed rule",
+            "comment period"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "[Proposed Rule] Inorganic Arsenic",
+          "url": "https://www.federalregister.gov/documents/2026/07/22/2026-14850/inorganic-arsenic",
+          "summary": "OSHA is providing an additional comment period to allow interested people to comment on OSHA's proposal to revise the Inorganic Arsenic standard. Following consideration of the rulemaking by OSHA's Advisory Committee on Construction Safety and Health (ACCSH)…",
+          "source": "Federal Register — OSHA",
+          "date": "Jul 22, 2026",
+          "tags": [
+            "osha",
+            "rulemaking",
+            "proposed rule",
+            "comment period"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "[Proposed Rule] Formaldehyde",
+          "url": "https://www.federalregister.gov/documents/2026/07/22/2026-14849/formaldehyde",
+          "summary": "OSHA is providing an additional comment period to allow interested people to comment on OSHA's proposal to revise the Formaldehyde standard. Following consideration of the rulemaking by OSHA's Advisory Committee on Construction Safety and Health (ACCSH), OSHA…",
+          "source": "Federal Register — OSHA",
+          "date": "Jul 22, 2026",
+          "tags": [
+            "osha",
+            "rulemaking",
+            "proposed rule",
+            "comment period"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "[Proposed Rule] 1,2-Dibromo-3-Chloropropane",
+          "url": "https://www.federalregister.gov/documents/2026/07/22/2026-14847/12-dibromo-3-chloropropane",
+          "summary": "OSHA is providing an additional comment period to allow interested persons to comment on OSHA's proposal to revise the 1,2- dibromo-3-chloropropane standard. Following consideration of the rulemaking by OSHA's Advisory Committee on Construction Safety and…",
+          "source": "Federal Register — OSHA",
+          "date": "Jul 22, 2026",
+          "tags": [
+            "osha",
+            "rulemaking",
+            "proposed rule",
+            "comment period"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "[Proposed Rule] Inorganic Arsenic",
+          "url": "https://www.federalregister.gov/documents/2026/07/22/2026-14846/inorganic-arsenic",
+          "summary": "OSHA is providing an additional comment period to allow interested people to comment on OSHA's proposal to revise the Inorganic Arsenic standard. Following consideration of the rulemaking by OSHA's Advisory Committee on Construction Safety and Health (ACCSH)…",
+          "source": "Federal Register — OSHA",
+          "date": "Jul 22, 2026",
+          "tags": [
+            "osha",
+            "rulemaking",
+            "proposed rule",
+            "comment period"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "[Proposed Rule] Acrylonitrile",
+          "url": "https://www.federalregister.gov/documents/2026/07/22/2026-14845/acrylonitrile",
+          "summary": "OSHA is providing an additional comment period to allow interested persons to comment on OSHA's proposal to revise the Acrylonitrile standard. Following consideration of the rulemaking by OSHA's Advisory Committee on Construction Safety and Health (ACCSH)…",
+          "source": "Federal Register — OSHA",
+          "date": "Jul 22, 2026",
+          "tags": [
+            "osha",
+            "rulemaking",
+            "proposed rule",
+            "comment period"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "[Proposed Rule] 13 Carcinogens (4-Nitrobiphenyl, etc.)",
+          "url": "https://www.federalregister.gov/documents/2026/07/22/2026-14844/13-carcinogens-4-nitrobiphenyl-etc",
+          "summary": "OSHA is providing an additional comment period to allow interested persons to comment on OSHA's proposal to revise the 13 Carcinogens (4-Nitrobiphenyl, etc.) standard. Following consideration of the rulemaking by OSHA's Advisory Committee on Construction…",
+          "source": "Federal Register — OSHA",
+          "date": "Jul 22, 2026",
+          "tags": [
+            "osha",
+            "rulemaking",
+            "proposed rule",
+            "comment period"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "[Proposed Rule] Ethylene Oxide",
+          "url": "https://www.federalregister.gov/documents/2026/07/22/2026-14843/ethylene-oxide",
+          "summary": "OSHA is providing an additional comment period to allow interested people to comment on OSHA's proposal to revise the Ethylene Oxide standard. Following consideration of the rulemaking by OSHA's Advisory Committee on Construction Safety and Health (ACCSH)…",
+          "source": "Federal Register — OSHA",
+          "date": "Jul 22, 2026",
+          "tags": [
+            "osha",
+            "rulemaking",
+            "proposed rule",
+            "comment period"
+          ],
+          "highlighted": false
+        }
+      ],
+      "count": 12
+    },
+    {
+      "id": "citations",
+      "title": "Who got cited",
+      "dek": "OSHA enforcement actions — a sales-trigger list. Named citations route to reps by industry.",
+      "entries": [
+        {
+          "title": "Federal investigators cite Florida roofing contractor for willfully, repeatedly ignoring fall protection standards, propose $349K in fines",
+          "url": "https://www.osha.gov/news/newsreleases/atlanta/20260723",
+          "summary": "July 23, 2026",
+          "source": "OSHA — News releases (citations)",
+          "date": "Jul 23, 2026",
+          "tags": [
+            "willful"
+          ],
+          "highlighted": true
+        },
+        {
+          "title": "US Department of Labor cites big rig parts distributer for confined space, safety hazards after worker fatality at company’s Corpus Christi facility",
+          "url": "https://www.osha.gov/news/newsreleases/dallas/20260715",
+          "summary": "July 15, 2026",
+          "source": "OSHA — News releases (citations)",
+          "date": "Jul 15, 2026",
+          "tags": [
+            "fined",
+            "hazard",
+            "fatality"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "US Department of Labor cites Maine hardwood pulp mill more than $700K for exposing workers to chemical hazards",
+          "url": "https://www.osha.gov/news/newsreleases/boston/20260730",
+          "summary": "July 30, 2026",
+          "source": "OSHA — News releases (citations)",
+          "date": "Jul 30, 2026",
+          "tags": [
+            "hazard"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "U.S. Marine Corps ACVs to Counter Drones with Anduril Jammer Package",
+          "url": "https://news.usni.org/2026/08/05/u-s-marine-corps-acvs-to-counter-drones-with-anduril-jammer-package",
+          "summary": "The U.S. Marine Corps’ new amphibious assault vehicles will receive jammers to defeat unmanned aerial systems through a program that is set to begin this fall. The Portfolio Acquisition Executive – Marine Corps released a solicitation on Monday identifying…",
+          "source": "USNI News (defense / shipbuilding)",
+          "date": "Aug 5, 2026",
+          "tags": [
+            "citation"
+          ],
+          "highlighted": false
+        }
+      ],
+      "count": 4
+    },
+    {
+      "id": "buildings",
+      "title": "Where the buildings are going",
+      "dek": "New data centers, fabs, plants and warehouses — every one needs chemical storage, containment and safety equipment.",
+      "entries": [
+        {
+          "title": "Global Switch breaks ground on second Madrid data center",
+          "url": "https://www.datacenterdynamics.com/en/news/global-switch-breaks-ground-on-second-madrid-data-center/",
+          "summary": "Madrid 2 to add 56MW of capacity",
+          "source": "Data Center Dynamics",
+          "date": "Aug 14, 2026",
+          "tags": [
+            "data center",
+            "breaks ground",
+            "mw"
+          ],
+          "highlighted": true
+        },
+        {
+          "title": "RWE nears completion on two data center deals",
+          "url": "https://www.datacenterdynamics.com/en/news/rwe-nears-completion-on-two-data-center-deals/",
+          "summary": "Plans total net investments of €42 billion from 2026 to 2031 to meet skyrocketing demand",
+          "source": "Data Center Dynamics",
+          "date": "Aug 13, 2026",
+          "tags": [
+            "data center",
+            "invest",
+            "billion"
+          ],
+          "highlighted": true
+        },
+        {
+          "title": "Balfour Beatty bullish on aviation, data centers in US",
+          "url": "https://www.constructiondive.com/news/balfour-beatty-aviation-data-centers-us-earnings/827784/",
+          "summary": "U.S. construction, a recent thorn in the side of the London-based builder, returned to profitability in first-half 2026 earnings.",
+          "source": "Construction Dive",
+          "date": "Aug 13, 2026",
+          "tags": [
+            "data center",
+            "construction",
+            "build"
+          ],
+          "highlighted": true
+        },
+        {
+          "title": "Construction backlog plummeted to lowest level since January",
+          "url": "https://www.constructiondive.com/news/construction-backlog-plummeted-lowest-level-since-january/827692/",
+          "summary": "Data center strength in July masked “the depth of this weakness” around bookings for contractors, said Anirban Basu, chief economist at Associated Builders and Contractors.",
+          "source": "Construction Dive",
+          "date": "Aug 12, 2026",
+          "tags": [
+            "data center",
+            "construction",
+            "build"
+          ],
+          "highlighted": true
+        },
+        {
+          "title": "Sociable: Meta partners with North America’s Building Trades Unions",
+          "url": "https://www.constructiondive.com/news/meta-partners-NABTU-trades-construction-data-centers/827786/",
+          "summary": "A new training program is designed to support skilled workers across the U.S. even as community sentiment about data center development has soured.",
+          "source": "Construction Dive",
+          "date": "Aug 13, 2026",
+          "tags": [
+            "data center",
+            "build"
+          ],
+          "highlighted": true
+        },
+        {
+          "title": "‘Zero-impact’ data center announced for Florence, Italy",
+          "url": "https://www.datacenterdynamics.com/en/news/zero-impact-data-center-announced-for-florence-italy/",
+          "summary": "The facility will form part of a renewable energy hub planned for the southeast of the city",
+          "source": "Data Center Dynamics",
+          "date": "Aug 13, 2026",
+          "tags": [
+            "data center",
+            "facility"
+          ],
+          "highlighted": true
+        },
+        {
+          "title": "Intel submits patent continuation on multi-orbit data center solution",
+          "url": "https://www.datacenterdynamics.com/en/news/intel-submits-patent-continuation-on-multi-orbit-data-center-solution/",
+          "summary": "CPU giant keeps four-year-old patent going as competing hyperscalers hurry to get them built",
+          "source": "Data Center Dynamics",
+          "date": "Aug 13, 2026",
+          "tags": [
+            "data center",
+            "hyperscale"
+          ],
+          "highlighted": true
+        },
+        {
+          "title": "Form Energy raises $750m to expand West Virginia iron-air battery plant to meet surging data center demand",
+          "url": "https://www.datacenterdynamics.com/en/news/form-energy-raises-750m-to-expand-west-virginia-iron-air-battery-plant-to-meet-surging-data-center-demand/",
+          "summary": "The company has previously signed supply deals with Google and Crusoe",
+          "source": "Data Center Dynamics",
+          "date": "Aug 13, 2026",
+          "tags": [
+            "data center",
+            "plant"
+          ],
+          "highlighted": true
+        },
+        {
+          "title": "AECOM touts data center pipeline amid fiscal Q3 loss",
+          "url": "https://www.constructiondive.com/news/aecom-data-center-pipeline-fiscal-q3-earnings/827603/",
+          "summary": "A $337 million charge dragged on revenue and profitability in the quarter despite record backlog, the firm reported.",
+          "source": "Construction Dive",
+          "date": "Aug 11, 2026",
+          "tags": [
+            "data center",
+            "million"
+          ],
+          "highlighted": true
+        },
+        {
+          "title": "Powering the Edge: data center–grade performance for distributed IT",
+          "url": "https://www.datacenterdynamics.com/en/whitepapers/powering-the-edge-data-centergrade-performance-for-distributed-it/",
+          "summary": "Advanced power management strategies to help data centers improve resilience, efficiency and reliability as demand continues to grow",
+          "source": "Data Center Dynamics",
+          "date": "Aug 14, 2026",
+          "tags": [
+            "data center"
+          ],
+          "highlighted": true
+        },
+        {
+          "title": "Nebius to lease data center capacity from Vantage in Newport, Wales",
+          "url": "https://www.datacenterdynamics.com/en/news/nebius-to-lease-data-center-capacity-from-vantage-in-newport-wales/",
+          "summary": "AI cloud firm to deploy Nvidia GPUs at CLW1 site",
+          "source": "Data Center Dynamics",
+          "date": "Aug 13, 2026",
+          "tags": [
+            "data center"
+          ],
+          "highlighted": true
+        },
+        {
+          "title": "Nebius expands European presence, announces deployment in Estonia and second data center in Mäntsälä, Finland",
+          "url": "https://www.datacenterdynamics.com/en/news/nebius-expands-european-presence-announces-deployment-in-estonia-and-second-data-center-in-m%C3%A4nts%C3%A4l%C3%A4-finland/",
+          "summary": "Announcements made alongside company’s Q2 2026 results",
+          "source": "Data Center Dynamics",
+          "date": "Aug 13, 2026",
+          "tags": [
+            "data center"
+          ],
+          "highlighted": true
+        }
+      ],
+      "count": 12
+    },
+    {
+      "id": "competitors",
+      "title": "Competitor & channel",
+      "dek": "Who is consolidating around you, and what your distribution channel is doing.",
+      "entries": [
+        {
+          "title": "Blue Moon gains 33 tungsten and antimony projects in $20.5M deal",
+          "url": "https://www.mining.com/blue-moon-gains-33-tungsten-and-antimony-projects-in-20-5m-deal/",
+          "summary": "The acquisition deepens Blue Moon's exposure to two metals that have become strategic priorities for the US.",
+          "source": "Mining.com (critical minerals)",
+          "date": "Aug 11, 2026",
+          "tags": [
+            "acquisition"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "NAVSEA Commander Downey Retires, 2 Admirals Take Over Roles in Interim",
+          "url": "https://news.usni.org/2026/08/10/navsea-commander-downey-retires-2-admirals-take-over-roles-in-interim",
+          "summary": "The dual-hatted Naval Sea Systems Command and Portfolio Acquisition Executive Industrial Operations Vice Adm. Jim Downey retired last week, the Navy announced. Downey, who took charge of NAVSEA in early 2024, retired from both roles in a Thursday ceremony at…",
+          "source": "USNI News (defense / shipbuilding)",
+          "date": "Aug 10, 2026",
+          "tags": [
+            "acquisition"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "Navy Removes Head of Drone Programs After 8 Months, PAE Maritime Head Miller Now Leading PAE RAS",
+          "url": "https://news.usni.org/2026/08/05/navy-removes-head-of-drone-programs-after-8-months-pae-maritime-head-miller-now-leading-pae-ras",
+          "summary": "The Navy’s portfolio acquisition executive for robotics and autonomous systems – the first job the service created as part of a broader acquisition overhaul last year – was removed from the position on Wednesday, fewer than eight months after stepping into…",
+          "source": "USNI News (defense / shipbuilding)",
+          "date": "Aug 6, 2026",
+          "tags": [
+            "acquisition"
+          ],
+          "highlighted": false
+        }
+      ],
+      "count": 3
+    },
+    {
+      "id": "cost",
+      "title": "Cost & tariff watch",
+      "dek": "Steel is your #1 COGS line. Mill moves and Section 232 changes hit margin before they hit the index.",
+      "entries": [
+        {
+          "title": "[Notice] Request for Public Comments on the Proposed Implementation of Duties on Additional Aluminum, Steel, and Copper Derivative Articles Under Section 232",
+          "url": "https://www.federalregister.gov/documents/2026/08/06/2026-15961/request-for-public-comments-on-the-proposed-implementation-of-duties-on-additional-aluminum-steel",
+          "summary": "This notice requests public comments on a proposal to include 14 additional derivative articles within the scope of the Section 232 duties on steel, aluminum, and copper: aluminum powder; brass-wind musical instruments and their parts and accessories; parts…",
+          "source": "Federal Register — Section 232 steel/aluminum",
+          "date": "Aug 6, 2026",
+          "tags": [
+            "steel",
+            "section 232",
+            "aluminum"
+          ],
+          "highlighted": true
+        },
+        {
+          "title": "Reality show Cast in Steel aims to attract next generation of metal casters",
+          "url": "https://www.manufacturingdive.com/news/cast-in-steel-youtube-dod-reality-show-competition-george-washington-sword/827236/",
+          "summary": "Six teams from schools across the U.S. cast and forge one of George Washington’s swords in a competition to win $25,000. The series is funded through a Defense Department $16.3 million contract.",
+          "source": "Manufacturing Dive",
+          "date": "Aug 13, 2026",
+          "tags": [
+            "steel",
+            "mill"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "Century Aluminum says Oklahoma smelter on track despite local pushback",
+          "url": "https://www.manufacturingdive.com/news/century-aluminum-says-oklahoma-smelter-on-track-amid-local-pushback-inola/827552/",
+          "summary": "The company is expecting to benefit from the Trump administration’s onshoring program, which offers a reduced tariff rate of 25% for primary aluminum imports as a result of the project. The smelter is slated for completion in 2029.",
+          "source": "Manufacturing Dive",
+          "date": "Aug 11, 2026",
+          "tags": [
+            "tariff",
+            "aluminum"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "Retailers stocked up for upcoming holiday season",
+          "url": "https://www.supplychaindive.com/news/retailers-stocked-up-for-upcoming-holiday-season/827507/",
+          "summary": "Data from NRF projects that imports at major U.S. ports have peaked as businesses built up inventory ahead of new tariffs.",
+          "source": "Supply Chain Dive",
+          "date": "Aug 12, 2026",
+          "tags": [
+            "tariff"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "Copper price back at record’s edge as Grasberg smelter halt bites, aluminum surges",
+          "url": "https://www.mining.com/copper-price-back-at-records-edge-as-grasberg-smelter-halt-bites-aluminum-surges/",
+          "summary": "The whole Comex curve is at record levels, with 2027 contracts above $7 a pound, yet copper mining stocks had one of their worst sessions of the summer.",
+          "source": "Mining.com (critical minerals)",
+          "date": "Aug 11, 2026",
+          "tags": [
+            "aluminum"
+          ],
+          "highlighted": false
+        }
+      ],
+      "count": 5
+    },
+    {
+      "id": "markets",
+      "title": "Emerging markets",
+      "dek": "The adjacent end markets where capital is actually being spent and code forces the purchase.",
+      "entries": [
+        {
+          "title": "US Commerce Department should revamp chips investment strategy: GAO",
+          "url": "https://www.manufacturingdive.com/news/us-commerce-department-revamp-chips-investment-plan-gao/827480/",
+          "summary": "DOC’s semiconductor and microelectronics programs have “stalled,” and the agency needs a new plan to meet statutory requirements, the U.S. Government Accountability Office found.",
+          "source": "Manufacturing Dive",
+          "date": "Aug 12, 2026",
+          "tags": [
+            "semiconductor",
+            "chip"
+          ],
+          "highlighted": true
+        },
+        {
+          "title": "NextEnergy UK acquires 107MW/151MWh standalone BESS portfolio in the UK",
+          "url": "https://www.energy-storage.news/nextenergy-uk-acquires-107mw-151mwh-standalone-bess-portfolio-uk/",
+          "summary": "NextEnergy UK has acquired a 107MW/151MWh portfolio of standalone battery energy storage system (BESS) projects in the UK.",
+          "source": "Energy-Storage.news (BESS / NFPA 855)",
+          "date": "Aug 13, 2026",
+          "tags": [
+            "battery",
+            "bess",
+            "energy storage"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "Hithium to supply 421MWh BESS for GPG’s Fraser Coast project in Australia",
+          "url": "https://www.energy-storage.news/hithium-to-supply-421mwh-bess-for-gpgs-fraser-coast-project-in-australia/",
+          "summary": "Hithium has signed a supply agreement with GPG to deliver a 421MWh battery energy storage system for the Fraser Coast project.",
+          "source": "Energy-Storage.news (BESS / NFPA 855)",
+          "date": "Aug 13, 2026",
+          "tags": [
+            "battery",
+            "bess",
+            "energy storage"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "Copenhagen Infrastructure Partners reaches commercial operations on 500MW BESS in Scotland",
+          "url": "https://www.energy-storage.news/copenhagen-infrastructure-partners-commercial-operations-500mw-bess-scotland/",
+          "summary": "Denmark-headquartered investor Copenhagen Infrastructure Partners (CIP) has brought its 500MW, 2-hour duration Coalburn 1 battery energy storage system (BESS) into commercial operation.",
+          "source": "Energy-Storage.news (BESS / NFPA 855)",
+          "date": "Aug 13, 2026",
+          "tags": [
+            "battery",
+            "bess",
+            "energy storage"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "Savannah Resources signs agreements with local communities for Barroso lithium project",
+          "url": "https://www.mining.com/savannah-resources-signs-agreements-with-local-communities-for-barroso-lithium-project/",
+          "summary": "Barroso has been deemed a 'Strategic Project' under the European Critical Raw Materials Act and Europe's largest spodumene lithium deposit.",
+          "source": "Mining.com (critical minerals)",
+          "date": "Aug 12, 2026",
+          "tags": [
+            "lithium"
+          ],
+          "highlighted": true
+        },
+        {
+          "title": "Apex’s rare earth assays elevate Rift among US projects",
+          "url": "https://www.mining.com/apexs-rare-earth-assays-elevate-rift-among-us-projects/",
+          "summary": "Highlights from the latest drilling include 10.2 metres grading 5.27% TREO from 178.6 metres depth.",
+          "source": "Mining.com (critical minerals)",
+          "date": "Aug 12, 2026",
+          "tags": [
+            "rare earth"
+          ],
+          "highlighted": true
+        },
+        {
+          "title": "Sungrow provides BESS to Verano Energy’s 606MWh Chilean hybrid project",
+          "url": "https://www.energy-storage.news/sungrow-provides-bess-to-verano-energys-606mwh-chilean-hybrid-project/",
+          "summary": "Independent power producer (IPP) Verano Energy has awarded the battery energy storage system (BESS) supply for its 152MW/606MWh Observatorio project to Sungrow.",
+          "source": "Energy-Storage.news (BESS / NFPA 855)",
+          "date": "Aug 12, 2026",
+          "tags": [
+            "battery",
+            "bess",
+            "energy storage"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "Acciona Energía to add 33MW/66MWh BESS in Spain",
+          "url": "https://www.energy-storage.news/acciona-energia-to-add-33mw-66mwh-bess-in-spain/",
+          "summary": "Spanish renewables developer Acciona Energía has unveiled plans to install two battery energy storage systems (BESS).",
+          "source": "Energy-Storage.news (BESS / NFPA 855)",
+          "date": "Aug 12, 2026",
+          "tags": [
+            "battery",
+            "bess",
+            "energy storage"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "Octopus Australia turns attention to 128MWh DC-coupled BESS at solar-plus-storage site",
+          "url": "https://www.energy-storage.news/octopus-australia-turns-attention-to-128mwh-dc-coupled-bess-at-solar-plus-storage-site/",
+          "summary": "Octopus Australia has shifted its focus to constructing a DC-coupled battery energy storage system (BESS) in Victoria.",
+          "source": "Energy-Storage.news (BESS / NFPA 855)",
+          "date": "Aug 12, 2026",
+          "tags": [
+            "battery",
+            "bess",
+            "energy storage"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "Interview: Field’s technical director on its 16-18-hour UK LDES battery storage projects",
+          "url": "https://www.energy-storage.news/fields-ldes-uk-energy-storage-bess-cap-and-floor/",
+          "summary": "What led Field to submitting, and winning, 16- to 18-hour BESS projects in the UK's long-duration energy storage (LDES) cap-and-floor scheme, and what are the next steps? We hear from the firm's technical director.",
+          "source": "Energy-Storage.news (BESS / NFPA 855)",
+          "date": "Aug 11, 2026",
+          "tags": [
+            "battery",
+            "bess",
+            "energy storage"
+          ],
+          "highlighted": false
+        },
+        {
+          "title": "Volta drills gallium 210m past Springer pit",
+          "url": "https://www.mining.com/volta-drills-gallium-210m-past-springer-pit/",
+          "summary": "The company traced gallium beneath the current open-pit outline at its Springer rare earth project in Ontario.",
+          "source": "Mining.com (critical minerals)",
+          "date": "Aug 10, 2026",
+          "tags": [
+            "rare earth"
+          ],
+          "highlighted": true
+        },
+        {
+          "title": "Spanish government awards €360 million for co-located battery storage projects",
+          "url": "https://www.energy-storage.news/spanish-government-awards-e360-million-for-co-located-battery-storage-projects/",
+          "summary": "The Spanish Ministry of Ecological Transition (MITECO) has awarded €360 million (US$415 million) to 1.14GW of solar PV co-located with battery energy storage system (BESS) projects.",
+          "source": "Energy-Storage.news (BESS / NFPA 855)",
+          "date": "Aug 7, 2026",
+          "tags": [
+            "battery",
+            "bess",
+            "energy storage"
+          ],
+          "highlighted": false
+        }
+      ],
+      "count": 12
+    }
+  ]
+}

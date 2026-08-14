@@ -1,3 +1,12 @@
+# Hut
+
+> **📰 The Justrite Daily** — an automated bi-weekly industrial-safety
+> intelligence newsletter lives in [`newsletter/`](newsletter/README.md). It
+> pulls from 15 live free sources and republishes itself every 1st and 15th via
+> GitHub Actions → GitHub Pages.
+
+---
+
 # Hut Professional Flyer
 
 A stunning, professionally designed flyer for Hut - connecting international students with premium San Diego beach housing.

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Justrite Daily — {{ edition_date }}</title>
+<meta name="description" content="Bi-weekly industrial-safety intelligence: rule changes, enforcement, new facilities, channel moves, steel cost and emerging markets.">
+<style>
+  :root{
+    --ink:#1a1d21; --ink-2:#4a5158; --ink-3:#767e87;
+    --line:#e2e5e9; --line-2:#eef0f3;
+    --bg:#fbfbfc; --card:#ffffff;
+    --red:#c0362c; --red-soft:#fdf1f0;
+    --amber:#9a6a12; --amber-soft:#fdf6e8;
+    --green:#2f6f4e; --green-soft:#eff6f2;
+    --blue:#2a5b8c; --blue-soft:#eff4f9;
+    --slate:#5b6470;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px 96px}
+  a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(42,91,140,.28)}
+  a:hover{border-bottom-color:var(--blue)}
+
+  header.mast{border-bottom:3px double var(--ink);padding:52px 0 22px}
+  .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:700;margin:0 0 10px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(34px,5.4vw,54px);
+    line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
+  .dek{font-size:17px;color:var(--ink-2);margin:0;max-width:74ch}
+  .mast-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:20px;
+    font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+  .mast-meta b{color:var(--ink-2);font-weight:700}
+
+  nav{position:sticky;top:0;z-index:20;background:rgba(251,251,252,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-bottom:40px}
+  .navrow{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;gap:2px;overflow-x:auto}
+  .navrow a{padding:14px 13px;font-size:13px;font-weight:600;color:var(--ink-3);
+    border:0;border-bottom:2px solid transparent;white-space:nowrap}
+  .navrow a:hover{color:var(--ink)}
+
+  h2{font-family:Georgia,serif;font-size:26px;line-height:1.2;margin:54px 0 6px;letter-spacing:-.01em;
+    padding-bottom:8px;border-bottom:1px solid var(--line)}
+  h2 .n{font-size:14px;color:var(--ink-3);font-weight:400}
+  .sec-dek{font-size:15.5px;color:var(--ink-2);margin:0 0 22px;max-width:82ch}
+
+  /* signals banner */
+  .signals{border-left:3px solid var(--red);background:var(--red-soft);
+    padding:20px 24px;border-radius:0 10px 10px 0;margin:0 0 8px}
+  .signals h3{margin:0 0 4px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+  .signals .sub{font-size:14px;color:var(--ink-2);margin:0 0 16px}
+  .signals ol{margin:0;padding-left:20px}
+  .signals li{margin-bottom:12px;font-size:15px;color:var(--ink)}
+  .signals li a{font-weight:650;color:var(--ink);border-bottom-color:rgba(26,29,33,.25)}
+  .signals .meta{display:block;font-size:12px;color:var(--ink-3);margin-top:2px}
+
+  /* item cards */
+  .items{display:grid;gap:12px;margin-bottom:8px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .item.star{border-left:3px solid var(--red)}
+  .item .top{display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
+  .item .ttl{font-size:15.5px;font-weight:650;color:var(--ink);line-height:1.35;
+    border:0}
+  .item .ttl:hover{color:var(--red)}
+  .item .src{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+  .item .sum{margin:8px 0 0;font-size:14px;color:var(--ink-2)}
+  .item .tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+  .tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:700;
+    letter-spacing:.03em;background:var(--blue-soft);color:var(--blue)}
+  .item.star .tag{background:var(--red-soft);color:var(--red)}
+  .star-mark{color:var(--red);font-weight:700}
+  .empty{color:var(--ink-3);font-size:14px;font-style:italic;padding:8px 2px}
+
+  .method{border-left:3px solid var(--blue);background:var(--blue-soft);
+    padding:16px 20px;border-radius:0 8px 8px 0;margin:56px 0 0}
+  .method h4{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+  .method p{margin:0 0 8px;color:var(--ink-2);font-size:14px}
+  footer{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+
+  @media (max-width:640px){.wrap{padding:0 16px 60px}.navrow{padding:0 16px}header.mast{padding-top:34px}}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <p class="kicker">Internal Briefing · Office of the CEO · Bi-weekly</p>
+    <h1>The Justrite Daily</h1>
+    <p class="dek">What changed in the industrial-safety market this cycle — regulation, enforcement, new facilities, channel moves, input costs and emerging demand — pulled and ranked automatically from the verified source stack.</p>
+    <div class="mast-meta">
+      <span>Edition · <b>{{ edition_date }}</b></span>
+      <span><b>{{ stats.items_total }}</b> items triaged</span>
+      <span><b>{{ stats.sources_ok }}/{{ stats.sources_total }}</b> live sources</span>
+      <span>Next edition · <b>{{ next_edition }}</b></span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="navrow">
+    <a href="#signals">Top signals</a>
+    {% for s in sections %}<a href="#{{ s.id }}">{{ s.title }}</a>{% endfor %}
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section id="signals" class="signals">
+    <h3>Top signals this edition</h3>
+    <p class="sub">Revenue-critical items surfaced across every source — the standing agenda for this edition.</p>
+    {% if highlights %}
+    <ol>
+      {% for it in highlights %}
+      <li>
+        <a href="{{ it.url }}" target="_blank" rel="noopener">{{ it.title }}</a>
+        <span class="meta">{{ it.source }} · {{ it.date }}{% if it.tags %} · {{ it.tags | join(", ") }}{% endif %}</span>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="empty">No revenue-critical signals matched this cycle. Full section detail below.</p>
+    {% endif %}
+  </section>
+
+  {% for s in sections %}
+  <section id="{{ s.id }}">
+    <h2>{{ s.title }} <span class="n">· {{ s.count }}</span></h2>
+    <p class="sec-dek">{{ s.dek }}</p>
+    {% if s.entries %}
+    <div class="items">
+      {% for it in s.entries %}
+      <article class="item{% if it.highlighted %} star{% endif %}">
+        <div class="top">
+          <a class="ttl" href="{{ it.url }}" target="_blank" rel="noopener">{% if it.highlighted %}<span class="star-mark">★</span> {% endif %}{{ it.title }}</a>
+          <span class="src">{{ it.source }} · {{ it.date }}</span>
+        </div>
+        {% if it.summary %}<p class="sum">{{ it.summary }}</p>{% endif %}
+        {% if it.tags %}<div class="tags">{% for t in it.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty">No new items matched this section this cycle.</p>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  <div class="method">
+    <h4>How this page is built</h4>
+    <p>Every two weeks (the 1st and 15th) an automated pipeline polls the free, machine-readable feeds in the source stack — the Federal Register API, OSHA's RSS feeds, and the trade press — then scores each item against the six sections and stars anything touching a revenue-critical trigger (NFPA&nbsp;30/855, flammable-liquid rules, Section&nbsp;232, data-center buildout, named competitors). It is a triage layer, not a replacement for the analyst read: confirm anything load-bearing against the primary source before acting on it.</p>
+    <p><a href="sources.html">Open the full verified source stack →</a></p>
+  </div>
+
+  <footer>
+    <p>The Justrite Daily · generated {{ generated_at }} from primary sources · paywalled and email-only sources in the stack are tracked manually and not shown here.</p>
+  </footer>
+
+</div>
+</body>
+</html>

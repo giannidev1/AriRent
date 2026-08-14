@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Justrite Daily — Newsletter Source Stack</title>
+<style>
+  :root{
+    --ink:#1a1d21; --ink-2:#4a5158; --ink-3:#767e87;
+    --line:#e2e5e9; --line-2:#eef0f3;
+    --bg:#fbfbfc; --card:#ffffff;
+    --red:#c0362c; --red-soft:#fdf1f0;
+    --amber:#9a6a12; --amber-soft:#fdf6e8;
+    --green:#2f6f4e; --green-soft:#eff6f2;
+    --blue:#2a5b8c; --blue-soft:#eff4f9;
+    --slate:#5b6470;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px 96px}
+
+  /* ---- masthead ---- */
+  header.mast{
+    border-bottom:3px double var(--ink);
+    padding:56px 0 22px; margin-bottom:0;
+  }
+  .kicker{
+    font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--red); font-weight:700; margin:0 0 10px;
+  }
+  h1{
+    font-family:Georgia,"Times New Roman",serif; font-weight:700;
+    font-size:clamp(34px,5.4vw,54px); line-height:1.05; margin:0 0 14px; letter-spacing:-.02em;
+  }
+  .dek{font-size:17px;color:var(--ink-2);margin:0;max-width:74ch}
+  .mast-meta{
+    display:flex;flex-wrap:wrap;gap:18px;margin-top:20px;
+    font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);
+  }
+
+  /* ---- nav ---- */
+  nav{
+    position:sticky;top:0;z-index:20;background:rgba(251,251,252,.94);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+    margin-bottom:44px;
+  }
+  .navrow{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;gap:2px;overflow-x:auto}
+  .navrow button{
+    appearance:none;border:0;background:none;cursor:pointer;
+    padding:15px 14px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink-3);
+    border-bottom:2px solid transparent;white-space:nowrap;
+  }
+  .navrow button:hover{color:var(--ink)}
+  .navrow button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--red)}
+
+  section[role="tabpanel"]{display:none;animation:fade .25s ease}
+  section[role="tabpanel"].on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  h2{
+    font-family:Georgia,serif;font-size:27px;line-height:1.2;margin:52px 0 6px;letter-spacing:-.01em;
+    padding-bottom:8px;border-bottom:1px solid var(--line);
+  }
+  h2:first-of-type{margin-top:0}
+  h3{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);margin:34px 0 12px;font-weight:700}
+  p{margin:0 0 14px;color:var(--ink-2)}
+  .lede{font-size:17px;color:var(--ink);margin-bottom:26px;max-width:80ch}
+  a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(42,91,140,.3)}
+  a:hover{border-bottom-color:var(--blue)}
+
+  /* ---- tables ---- */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card);margin:0 0 26px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:660px}
+  th{
+    text-align:left;padding:11px 14px;background:#f6f7f9;border-bottom:1px solid var(--line);
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);font-weight:700;white-space:nowrap;
+  }
+  td{padding:12px 14px;border-bottom:1px solid var(--line-2);vertical-align:top;color:var(--ink-2)}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#fcfcfd}
+  td strong{color:var(--ink);font-weight:650}
+  .nm{white-space:nowrap}
+
+  /* ---- pills ---- */
+  .pill{
+    display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;
+    font-weight:700;letter-spacing:.04em;white-space:nowrap;
+  }
+  .free{background:var(--green-soft);color:var(--green)}
+  .paid{background:var(--amber-soft);color:var(--amber)}
+  .mixed{background:var(--blue-soft);color:var(--blue)}
+
+  /* ---- cards / callouts ---- */
+  .callout{
+    border-left:3px solid var(--red);background:var(--red-soft);
+    padding:16px 20px;border-radius:0 8px 8px 0;margin:0 0 26px;
+  }
+  .callout.tip{border-left-color:var(--green);background:var(--green-soft)}
+  .callout.note{border-left-color:var(--blue);background:var(--blue-soft)}
+  .callout h4{margin:0 0 6px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+  .callout p{margin:0;color:var(--ink)}
+  .callout p + p{margin-top:10px}
+
+  /* ---- daily routine ---- */
+  .routine{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:0 0 30px}
+  .rcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .rcard .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:4px}
+  .rcard .mins{font-family:Georgia,serif;font-size:26px;line-height:1;margin-bottom:12px}
+  .rcard ul{margin:0;padding-left:17px;font-size:14px;color:var(--ink-2)}
+  .rcard li{margin-bottom:5px}
+
+  /* ---- rank list ---- */
+  ol.rank{list-style:none;counter-reset:r;margin:0 0 28px;padding:0}
+  ol.rank li{
+    counter-increment:r;position:relative;padding:14px 16px 14px 58px;
+    border:1px solid var(--line);border-radius:9px;background:var(--card);margin-bottom:9px;font-size:15px;
+  }
+  ol.rank li::before{
+    content:counter(r);position:absolute;left:16px;top:13px;
+    font-family:Georgia,serif;font-size:20px;color:var(--ink-3);font-weight:700;
+  }
+  ol.rank .v{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-left:8px}
+  .v.buy{color:var(--green)} .v.watch{color:var(--amber)} .v.hype{color:var(--red)}
+
+  ul.plain{margin:0 0 22px;padding-left:20px}
+  ul.plain li{margin-bottom:8px;color:var(--ink-2)}
+
+  footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+
+  @media print{
+    nav{display:none} section[role="tabpanel"]{display:block!important}
+    body{background:#fff} .tbl-wrap{break-inside:avoid}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px 60px} .navrow{padding:0 16px} header.mast{padding-top:36px}
+  }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <p class="kicker">Internal Briefing · Office of the CEO</p>
+    <h1>The Justrite Daily</h1>
+    <p class="dek">Where the newsletter comes from: a verified source stack for tracking regulation, demand signals, adjacent markets, competitors and input costs across the industrial safety business.</p>
+    <div class="mast-meta">
+      <span>Compiled August 2026</span>
+      <span>~150 sources verified</span>
+      <span>Tier 1 stack is free</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="navrow" role="tablist">
+    <button role="tab" aria-selected="true" data-t="p0">The Daily Read</button>
+    <button role="tab" aria-selected="false" data-t="p1">Regulatory &amp; Codes</button>
+    <button role="tab" aria-selected="false" data-t="p2">Trade Media</button>
+    <button role="tab" aria-selected="false" data-t="p3">Demand Signals</button>
+    <button role="tab" aria-selected="false" data-t="p4">New Markets</button>
+    <button role="tab" aria-selected="false" data-t="p5">Competitors &amp; Channel</button>
+    <button role="tab" aria-selected="false" data-t="p6">Live Watchlist</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ PANEL 0 ============ -->
+<section role="tabpanel" id="p0" class="on">
+
+  <h2>If you only do one thing</h2>
+  <p class="lede">Subscribe to these eleven, all free, and the newsletter writes itself. Everything else in this document is depth you add when a specific question comes up.</p>
+
+  <div class="routine">
+    <div class="rcard">
+      <div class="t">Every morning</div>
+      <div class="mins">12 min</div>
+      <ul>
+        <li><a href="https://www.manufacturingdive.com/signup/">Manufacturing Dive</a> — plant openings &amp; expansions</li>
+        <li><a href="https://ehsdailyadvisor.blr.com/subscribe/">EHS Daily Advisor</a> — compliance news</li>
+        <li><a href="https://www.datacenterfrontier.com/data-center-frontier-newsletter">Data Center Frontier</a> — the buildout</li>
+        <li><a href="https://www.constructiondive.com/">Construction Dive</a> — who won the build</li>
+      </ul>
+    </div>
+    <div class="rcard">
+      <div class="t">Every morning</div>
+      <div class="mins">6 min</div>
+      <ul>
+        <li><a href="https://www.osha.gov/laws-regs/federalregisters.xml">OSHA Federal Register</a> (RSS)</li>
+        <li><a href="https://www.osha.gov/news/newsreleases.xml">OSHA news releases</a> (RSS) — citations by name</li>
+        <li><a href="https://oshadefensereport.com/">Conn Maciel OSHA Defense Report</a></li>
+      </ul>
+    </div>
+    <div class="rcard">
+      <div class="t">Weekly sweep</div>
+      <div class="mins">15 min</div>
+      <ul>
+        <li><a href="https://www.mdm.com/free-email-letter-signup/">MDM Update</a> — your channel's economics</li>
+        <li><a href="https://safetyequipment.org/newsroom/">ISEA Newsroom</a> — your trade association</li>
+        <li><a href="https://www.energy-storage.news/">Energy-Storage.news</a> — NFPA 855 / BESS</li>
+        <li><a href="https://www.steelmarketupdate.com/">Steel Market Update</a> — your #1 COGS line</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <h4>The one that matters most</h4>
+    <p><strong>Fastenal publishes monthly net sales</strong> via 8-K — the highest-frequency free read on US industrial demand that exists. <a href="https://investor.fastenal.com/">investor.fastenal.com</a>. Note: Grainger reports quarterly only, contrary to common belief.</p>
+  </div>
+
+  <h2>The shape of the newsletter</h2>
+  <p class="lede">Six recurring sections. Each maps to a tab in this document, and each has an owner who feeds it.</p>
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Section</th><th>What goes in it</th><th>Primary feeds</th><th>Owner</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong>1. What changed in the rules</strong></td><td>New OSHA/EPA/DOT filings, NFPA code cycles, state-plan moves, standards ballots</td><td>OSHA RSS, Federal Register agency feeds, NFPA News, Cal/OSHA list</td><td>Regulatory affairs</td></tr>
+      <tr><td class="nm"><strong>2. Who got cited</strong></td><td>OSHA enforcement press releases, filtered by NAICS — a sales trigger list</td><td>OSHA news releases RSS</td><td>Sales ops</td></tr>
+      <tr><td class="nm"><strong>3. Where the buildings are going</strong></td><td>New data centers, fabs, pharma plants, warehouses — named, with MW/capex/GC</td><td>Compute Atlas, Manufacturing Dive, state air permits, ED newsrooms</td><td>Market development</td></tr>
+      <tr><td class="nm"><strong>4. Competitor &amp; channel</strong></td><td>New FM/UL listings, competitor launches, distributor M&amp;A, buying-group changes</td><td>FM Approval Guide, MDM, Industrial Distribution, Google Patents alerts</td><td>Product / corp dev</td></tr>
+      <tr><td class="nm"><strong>5. Cost &amp; tariff watch</strong></td><td>Steel prices, mill announcements, Section 232 derivative filings</td><td>SMU, SteelBenchmarker, BIS 232 page</td><td>Procurement</td></tr>
+      <tr><td class="nm"><strong>6. Adjacency of the week</strong></td><td>One deeper look at an emerging end market</td><td>Rotating — see New Markets tab</td><td>Strategy</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout note">
+    <h4>A structural note on the format</h4>
+    <p>Most executive newsletters die because nobody owns them. The version of this that survives is a <strong>one-page daily digest written by a single analyst who triages the feeds</strong>, plus a Friday one-pager for you titled "what changed / what it means for demand." The feed list is the easy part; the triage discipline is the product.</p>
+  </div>
+
+</section>
+
+<!-- ============ PANEL 1 ============ -->
+<section role="tabpanel" id="p1">
+
+  <h2>Regulatory &amp; codes</h2>
+  <p class="lede">Regulation is not background noise for this business — it is the demand generator. NFPA 30 is why cabinets get bought. SPCC is why containment gets bought. 1910.151 is why eyewash gets bought. Watch the rule and you see the order months early.</p>
+
+  <h3>OSHA — the five feeds</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Source</th><th>What it publishes</th><th>Cadence</th><th>Access</th><th>Why you care</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong><a href="https://www.osha.gov/rss">OSHA RSS hub</a></strong></td><td>Index of all five OSHA feeds</td><td>Static</td><td><span class="pill free">Free</span></td><td>Set-up page for the whole stack</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.osha.gov/laws-regs/federalregisters.xml">Federal Register feed</a></strong></td><td>Every NPRM, final rule, notice</td><td>As published</td><td><span class="pill free">RSS</span></td><td>First warning a standard behind a product line is moving</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.osha.gov/laws-regs/standardinterpretations/publicationdate">Standard Interpretations</a></strong></td><td>Letters of Interpretation</td><td>1–4/month</td><td><span class="pill free">RSS</span></td><td>LOIs quietly redefine what must be sold. A Jan 2026 LOI on lithium-ion battery injury recordability is a direct signal for the Li-ion cabinet category</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.osha.gov/enforcement/directives/nep">Directives / NEPs</a></strong></td><td>National Emphasis Programs, CPLs</td><td>Irregular</td><td><span class="pill free">RSS</span></td><td>An NEP is an inspection wave, which is a restock wave. Warehousing NEP reissued 07/2026; Heat NEP reissued 04/2026 for five years</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.osha.gov/news/newsreleases">News releases</a></strong></td><td>Citations, penalties, regional actions</td><td>~Daily</td><td><span class="pill free">RSS</span></td><td><strong>The single best sales-trigger source you have.</strong> Named flammable-liquid and HazCom citations, routed to reps by NAICS</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.osha.gov/quicktakes">QuickTakes</a></strong></td><td>Agency newsletter</td><td>Twice monthly</td><td><span class="pill free">Email + RSS</span></td><td>Guidance often lands here before the Federal Register</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.osha.gov/deregulatory-rulemaking">Deregulatory rulemaking hub</a></strong></td><td>The 2025–26 package of ~25 rescission proposals</td><td>As items move</td><td><span class="pill free">Free</span></td><td>See the Live Watchlist tab — this is the #1 regulatory story for Justrite right now</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Federal Register &amp; docket alerts</h3>
+  <div class="callout tip">
+    <h4>The trick worth knowing</h4>
+    <p>Any FederalRegister.gov search can be turned into an RSS feed by hitting the API. Pattern:<br>
+    <code>federalregister.gov/api/v1/documents.rss?conditions[agencies][]=<em>agency-slug</em></code><br>
+    Use slugs <code>occupational-safety-and-health-administration</code>, <code>environmental-protection-agency</code>, <code>pipeline-and-hazardous-materials-safety-administration</code>. Add <code>&amp;conditions[term]=flammable+liquid</code> for keyword scoping. No API key.</p>
+    <p>Also worth a daily glance: the <a href="https://www.federalregister.gov/public-inspection/current">Public Inspection desk</a> shows documents 1–3 days before official publication. That's the real edge.</p>
+  </div>
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Source</th><th>Use</th><th>Alerts</th><th>Access</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong><a href="https://www.regulations.gov/search/docket">Regulations.gov</a></strong></td><td>Subscribe to specific dockets — OSHA-2025-0009 (Safety Color Code), OSHA-2021-0009 (Heat), OSHA-2007-0073 (Emergency Response), EPA RMP, PHMSA HM-215Q</td><td>Email per docket</td><td><span class="pill free">Free</span></td></tr>
+      <tr><td class="nm"><strong><a href="https://www.reginfo.gov/public/do/eoPackageMain">Reginfo EO 12866 review</a></strong></td><td>Rules sitting at OMB — the last checkpoint before publication, roughly 30–90 days out</td><td>None; check biweekly</td><td><span class="pill free">Free</span></td></tr>
+      <tr><td class="nm"><strong><a href="https://www.reginfo.gov/public/do/eAgendaMain">Unified Agenda</a></strong></td><td>Semiannual forward look, agency code 1200 = OSHA</td><td>None</td><td><span class="pill free">Free</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>EPA — the containment demand driver</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Source</th><th>What it governs</th><th>Access</th><th>Why you care</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong><a href="https://www.epa.gov/oil-spills-prevention-and-preparedness-regulations">SPCC (40 CFR 112)</a></strong></td><td>Secondary containment for facilities over 1,320 gal aggregate aboveground oil storage</td><td><span class="pill free">Free</span></td><td><strong>The largest single regulatory driver of containment demand.</strong> Also the legal hook for the data center pitch — a generator farm blows past the threshold on day one</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.epa.gov/hazardous-substance-spills-planning-regulations">CWA HS Facility Response Plans (40 CFR 118)</a></strong></td><td>Extends oil-style planning to non-oil hazardous substances</td><td><span class="pill free">Free</span></td><td>Compliance date was delayed March 2026. <strong>The new date is a revenue milestone</strong> — track it</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.epa.gov/hwgenerators">RCRA generators</a></strong></td><td>Satellite and central accumulation, container standards</td><td><span class="pill free">Free</span></td><td>The legal basis for drum storage, closed-lid funnels, containment pallets</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.epa.gov/rmp">Risk Management Program</a></strong></td><td>Chemical accident prevention at ~12,000 facilities</td><td><span class="pill free">Free</span></td><td>Rollback proposed Feb 2026, not yet final — <strong>2027/2028 compliance obligations remain legally live</strong></td></tr>
+      <tr><td class="nm"><strong><a href="https://www.epa.gov/newsroom/email-subscriptions-epa-news-releases">EPA newsroom email</a></strong></td><td>Press releases by topic and region</td><td><span class="pill free">Email</span></td><td>Regional enforcement = regional demand signal</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>DOT / PHMSA</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Source</th><th>Cadence</th><th>Access</th><th>Why you care</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong><a href="https://service.govdelivery.com/accounts/USDOTPHMSA/subscriber/new">PHMSA GovDelivery</a></strong></td><td>Frequent</td><td><span class="pill free">Email</span></td><td>There is no PHMSA RSS — this is the alert channel. Packaging spec changes hit transport-rated container lines</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.phmsa.dot.gov/training/hazmat/phmsas-quarterly-hazmat-newsletter">Quarterly Hazmat Newsletter</a></strong></td><td>Quarterly</td><td><span class="pill free">Free</span></td><td>Plain-language digest of what changed</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.phmsa.dot.gov/regulations/federal-register-documents">FR documents</a></strong></td><td>As published</td><td><span class="pill free">Free</span></td><td>16 final rules published Aug 4, 2026 (HM-268A–P), most effective Sept 3. IBC streamlining (RIN 2137-AG18) is in the pipeline</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Codes &amp; standards — the ones that define the product</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Body</th><th>Documents that matter</th><th>How to track</th><th>Access</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong><a href="https://www.nfpa.org/for-professionals/codes-and-standards/nfpa-codes-and-standards-news">NFPA</a></strong></td><td><strong>NFPA 30</strong> (flammable liquids — 2027 edition out), <strong>NFPA 1</strong>, <strong>NFPA 400</strong>, <strong>NFPA 855</strong> (ESS — 2026 edition out), NFPA 45 (labs), NFPA 55 (gases)</td><td>Free <a href="https://www.nfpa.org/forms/newsletter-signup---blogs">NFPA Network</a> newsletter + per-document development pages. Watch <em>Public Input closing dates</em> — that's how you change language instead of reacting to it</td><td><span class="pill mixed">Free / LiNK paid</span></td></tr>
+      <tr><td class="nm"><strong><a href="https://csds.ul.com">UL CSDS</a></strong></td><td>UL 1275 (cabinets), UL 30 (metal cans), UL 1313 (nonmetallic), UL 9540/9540A (ESS)</td><td><strong>Free account gives automatic notice of every proposal, ballot and revision.</strong> Highest-value non-government alert available</td><td><span class="pill free">Free</span></td></tr>
+      <tr><td class="nm"><strong><a href="https://www.fmapprovals.com">FM Approvals</a></strong></td><td>Class 6050 (containers), 6051 (cabinets), 6049 (storage buildings)</td><td>No RSS — check the standards library quarterly; use <a href="https://www.approvalguide.com/">Approval Guide</a> for competitor listings</td><td><span class="pill free">Free</span></td></tr>
+      <tr><td class="nm"><strong><a href="https://safetyequipment.org/isea-standards/">ANSI/ISEA</a></strong></td><td>Z358.1 eyewash (still 2014 R2020 — no revision underway), Z87.1, Z308.1</td><td>ISEA membership + newsletter. ANSI <em>Standards Action</em> weekly PDF is the earliest notice any ANSI standard opens for revision</td><td><span class="pill mixed">Free / member</span></td></tr>
+      <tr><td class="nm"><strong><a href="https://www.iccsafe.org/products-and-services/i-codes/code-development/current-code-development-cycle/">ICC</a></strong></td><td>2027 I-Codes cycle running now; IFC Ch. 57 (flammable liquids), ESS chapter</td><td>Free cdpACCESS account gives proposal-level alerts</td><td><span class="pill free">Free</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>State-plan states that move faster than Washington</h3>
+  <p>Federal deregulation increases divergence. When federal standards loosen and California doesn't follow, multi-state customers standardize on the strictest spec — which is generally good for premium SKUs and bad for commodity compliance volume.</p>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>State</th><th>Watch here</th><th>Alerts</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong>California</strong></td><td><a href="https://www.dir.ca.gov/oshsb/proposedregulations.html">Standards Board proposed regs</a> · <a href="https://www.dir.ca.gov/dosh/doshreg/advisory_committee.html">DOSH advisory meetings</a> (pre-rulemaking — earliest signal in the US system)</td><td><a href="https://www.dir.ca.gov/oshsb/email-list-request-form.html">Email list</a> — set this up today</td></tr>
+      <tr><td class="nm"><strong>Michigan</strong></td><td><a href="https://www.michigan.gov/leo/bureaus-agencies/miosha/standards">MIOSHA standards</a></td><td>GovDelivery, includes a Standards Update bulletin</td></tr>
+      <tr><td class="nm"><strong>Washington</strong></td><td><a href="https://www.lni.wa.gov/rulemaking-activity/">L&amp;I rulemaking activity</a></td><td>Semiannual agenda + participation calendar</td></tr>
+      <tr><td class="nm"><strong>Oregon</strong></td><td><a href="https://osha.oregon.gov/rules/making/Pages/upcoming-activity.aspx">Upcoming rulemaking</a></td><td>Early-warning page; OR adopts federal changes on its own timetable</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>International, if EMEA matters</h3>
+  <ul class="plain">
+    <li><strong>EN 14470-1/-2</strong> — the European equivalent of FM 6050 / UL 1275, with Type 15/30/60/90 fire-resistance classes. Track CEN revision of the series.</li>
+    <li><strong>EU CLP</strong> as amended by Regulation 2024/2865 — staggered application through 2026–2028; new hazard classes and labelling. <a href="https://echa.europa.eu/news">ECHA news</a> has RSS and email.</li>
+    <li><strong>UK HSE HSG51</strong>, <em>Storage of flammable liquids in containers</em> — the operative UK guidance. Free e-bulletin subscriptions.</li>
+    <li><strong>UN Model Regulations</strong> — two-year cycle, upstream of PHMSA and ADR by roughly two years.</li>
+  </ul>
+
+</section>
+
+<!-- ============ PANEL 2 ============ -->
+<section role="tabpanel" id="p2">
+
+  <h2>Trade media &amp; industry press</h2>
+  <p class="lede">Four EHS titles are the industry's news of record, all still publishing in 2026, all free. Beyond them, the highest-value reading is not safety press at all — it's distribution press, because that's where your channel's economics get covered.</p>
+
+  <h3>The core four</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Title</th><th>Owner</th><th>Cadence</th><th>Subscribe</th><th>Why you care</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong><a href="https://www.ehstoday.com">EHS Today</a></strong></td><td>Endeavor Business Media</td><td>Daily web</td><td><a href="https://www.ehstoday.com/newsletters/signup">Newsletter</a> <span class="pill free">Free</span></td><td>Best barometer of what EHS managers are being told to worry about. The America's Safest Companies list is a ready-made prospect list</td></tr>
+      <tr><td class="nm"><strong><a href="https://ohsonline.com">Occupational Health &amp; Safety</a></strong></td><td>1105 Media</td><td>2× weekly + bimonthly mag</td><td><a href="https://ohsonline.com/pages/email-newsletters.aspx">Newsletters</a> <span class="pill free">Free</span></td><td>Most product-forward of the four. <strong>Take the Product Spotlight newsletter</strong> — competitor launches in cabinets and containment surface there first</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.safetyandhealthmagazine.com">Safety+Health</a></strong></td><td>National Safety Council</td><td>Monthly</td><td><a href="https://www.safetyandhealthmagazine.com/subscribe/">Subscribe</a> <span class="pill free">Free</span></td><td>~92k subscribers; association-backed, so it carries weight with corporate safety directors</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.ishn.com">ISHN</a></strong></td><td>BNP Media</td><td>Weekly email; bimonthly digital-only mag</td><td><a href="https://www.ishn.com/newsletters">Newsletters</a> <span class="pill free">Free</span></td><td>Covers high-hazard workplaces specifically — literally your addressable market. Note: <strong>print is discontinued</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Distribution &amp; manufacturing press — arguably more useful</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Title</th><th>Cadence</th><th>Access</th><th>Why you care</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong><a href="https://www.mdm.com">Modern Distribution Management</a></strong></td><td>Daily + 2×/month free; monthly Premium</td><td><span class="pill mixed">Freemium</span></td><td><strong>The only outlet that covers your channel as a business rather than your product as a technology.</strong> Top Distributors Lists, monthly forecast, quarterly M&amp;A reports. Premium is worth the line item</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.manufacturingdive.com">Manufacturing Dive</a></strong></td><td>Daily</td><td><span class="pill free">Free</span></td><td>Best-written daily in the category and the fastest signal on plant expansions. Effectively free lead-gen intel</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.inddist.com">Industrial Distribution</a></strong></td><td>Daily + bimonthly</td><td><span class="pill free">Free</span></td><td>Fastest source on distributor personnel moves, buying-group news, channel M&amp;A</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.chemicalprocessing.com">Chemical Processing</a></strong></td><td>Daily + monthly</td><td><span class="pill free">Free</span></td><td>Chemical plants are a core vertical; PSM coverage maps to product need drivers</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.plantservices.com">Plant Services</a></strong></td><td>Daily</td><td><span class="pill free">Free</span></td><td>Reaches the maintenance/MRO buyer who actually specs cabinets and cans — a different persona from the EHS manager</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.industryweek.com">IndustryWeek</a></strong></td><td>Daily, digital-only</td><td><span class="pill free">Free</span></td><td>Macro sentiment, tariffs, reshoring. CEO-level framing. Print discontinued</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.hydrocarbonprocessing.com">Hydrocarbon Processing</a></strong></td><td>Monthly</td><td><span class="pill paid">Paid</span></td><td>Refining/petrochem/LNG capex. Subscribe only if downstream oil &amp; gas is a named growth segment</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Associations</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Body</th><th>Publication</th><th>Access</th><th>Why you care</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong><a href="https://safetyequipment.org">ISEA</a></strong></td><td><a href="https://safetyequipment.org/newsroom/">Newsroom</a>, rolling</td><td><span class="pill free">Free newsletter</span></td><td><strong>Your trade association.</strong> ANSI/ISEA standards pipeline, tariff advocacy, competitor positioning. Non-negotiable</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.aiha.org">AIHA</a></strong></td><td><a href="https://www.aiha.org/publications/the-synergist/synergist-weekly">The Synergist Weekly</a>, Thursdays</td><td><span class="pill paid">Member-only</span></td><td>Best single roundup of OSHA/NIOSH/EPA activity in the market. <strong>Worth a membership purely for this newsletter</strong></td></tr>
+      <tr><td class="nm"><strong><a href="https://www.nfpa.org">NFPA</a></strong></td><td>NFPA Journal (quarterly) + <a href="https://www.nfpa.org/forms/newsletter-signup---blogs">NFPA Network</a> (monthly)</td><td><span class="pill free">Free</span></td><td>Highest-stakes source on this page. NFPA 30/55/400 are what make your products mandatory. Flag any NFPA 30 activity as priority one</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.nsc.org">NSC</a></strong></td><td><em>OSHA Up To Date</em>, monthly</td><td><span class="pill paid">Member</span></td><td>Cleanest monthly digest of regulation and enforcement. Membership entitles you to <em>one</em> of two newsletters — choose this one over Traffic Safety</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.assp.org">ASSP</a></strong></td><td><em>Professional Safety</em></td><td><span class="pill paid">Member</span></td><td>Major ANSI secretariat — changes flagged here become procurement requirements 18–36 months later. Note: cut to 10 print + 2 digital issues in 2026</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.adhq.com">AD</a> · <a href="https://www.isapartners.org">ISA</a> · <a href="https://www.netplusalliance.com">NetPlus</a></strong></td><td>Buying groups</td><td><span class="pill paid">Membership</span></td><td>Where shelf space, rebate terms and preferred-supplier status actually get decided. Less press than NSC, more revenue</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Law firm briefings — which are actually worth it</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Firm</th><th>Blog</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong>Conn Maciel Carey</strong></td><td><a href="https://oshadefensereport.com">OSHA Defense Report</a> · <a href="https://caloshadefensereport.com">Cal/OSHA</a> · <a href="https://mshadefensereport.com">MSHA</a></td><td><strong>Top pick.</strong> Boutique whose entire practice is OSHA; 2–4 posts/week. Their free 2026 webinar series is the best no-cost OSHA education available to your EHS team</td></tr>
+      <tr><td class="nm"><strong>Seyfarth Shaw</strong></td><td><a href="https://www.environmentalsafetyupdate.com">Workplace Safety &amp; Environmental Law Alert</a></td><td>Take it. Combines OSHA <em>and</em> EPA — the EPA half matters for containment and hazwaste lines</td></tr>
+      <tr><td class="nm"><strong>Jackson Lewis</strong></td><td><a href="https://www.oshalawblog.com">OSHA Law Blog</a></td><td>Good second source for redundancy</td></tr>
+      <tr><td class="nm"><strong>Ogletree · Fisher Phillips</strong></td><td>Practice blogs</td><td>Skip the daily feed; capture their annual outlook pieces only</td></tr>
+      <tr><td class="nm"><strong>Bloomberg Law</strong></td><td>OSH practice center</td><td><span class="pill paid">Enterprise</span> Not a CEO purchase. Buy one seat for GC or regulatory affairs and have them feed the newsletter</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Conferences that generate news</h3>
+  <ul class="plain">
+    <li><strong>NSC Safety Congress &amp; Expo</strong> — Sept 11–17, 2026, Indianapolis. The largest news-generating event in the EHS calendar and the densest gathering of your buyers, distributors and competitors. <a href="https://2026congress.nsc.org/home">2026congress.nsc.org</a></li>
+    <li><strong>ASSP Safety 2027</strong> — June 7–9, 2027, New Orleans. Call for presenters already open.</li>
+    <li><strong>AIHA Connect 2027</strong> — May 24–26, 2027, Houston.</li>
+    <li><strong>ProMat 2027</strong> — April 19–21, 2027, Chicago. (MODEX 2026 and NFPA C&amp;E 2026 have already happened.)</li>
+    <li><strong>Buying-group meetings — AD, ISA, NetPlus.</strong> Highest commercial value per hour of anything on this list.</li>
+  </ul>
+
+  <h3>Paid market data — buy two, skip the rest</h3>
+  <ul class="plain">
+    <li><strong>IBISWorld</strong> — reports 5514 (Safety Equipment &amp; Supplies Distributors), 949, 948. Closest match to how you go to market.</li>
+    <li><strong>MDM Premium + MDM Analytics</strong> — distributor market data built specifically for industrial distribution.</li>
+    <li>Skip Grand View and the low-tier syndicated publishers unless you need a citable number for a board deck; their category definitions rarely match your segments.</li>
+  </ul>
+
+</section>
+
+<!-- ============ PANEL 3 ============ -->
+<section role="tabpanel" id="p3">
+
+  <h2>Demand signals — where the buildings are going</h2>
+  <p class="lede">Every new facility needs chemical storage, containment and safety equipment. The question is how early you find out. Permits beat press releases; capex guidance beats permits.</p>
+
+  <div class="callout">
+    <h4>The macro picture, stated plainly</h4>
+    <p>The AIA/Deltek Architecture Billings Index has been contracting for <strong>41 straight months</strong> as of June 2026 — general nonresidential design work is soft. Meanwhile hyperscaler capex guidance for 2026 sits around <strong>$630–725B</strong>. The growth is concentrated, not broad. That argues for concentrating sales resources on data centers, fabs, pharma and defense rather than spreading across general commercial industrial.</p>
+  </div>
+
+  <h3>Data centers — the priority</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Source</th><th>What it gives</th><th>Access</th><th>Why you care</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong><a href="https://www.compute-atlas.com/">Compute Atlas</a></strong></td><td>937 sites, 296 operators, source-cited. Status proposed → under construction → operational. 20.7 GW operational, <strong>90 GW under construction</strong>, 220 GW planned. Has an API and RSS</td><td><span class="pill free">Free, CC BY 4.0</span></td><td><strong>Best free pipeline in the category, and legally reusable.</strong> Pipe the RSS into Salesforce and reps see a project the week it's announced</td></tr>
+      <tr><td class="nm"><strong><a href="https://fractracker.org/2026/04/open-u-s-data-centers-tracker/">FracTracker US Data Centers Tracker</a></strong></td><td>1,400+ sites, 803 in pre-development or construction, with operator, MW, sq ft, power sourcing. Plus a community-resistance tab</td><td><span class="pill free">Free</span></td><td>803 named targets with MW. The resistance tab tells you which projects <em>won't</em> get built, so reps don't waste cycles</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.datacenterdynamics.com/en/news/?term=construction-site-selection">DCD Construction &amp; Site Selection</a></strong></td><td>Named projects, MW, operator, county, GC awards</td><td><span class="pill free">Free w/ account</span></td><td>Literally a list of buildings that don't exist yet and will need fuel containment</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.datacenterfrontier.com/energy">Data Center Frontier — Power</a></strong></td><td>The backup-generator and energy-storage beat specifically</td><td><span class="pill free">Free</span></td><td>This is the section that maps to your SKUs</td></tr>
+      <tr><td class="nm"><strong><a href="https://usdatacenterprojects.com/us-data-center-project-tracker">US Data Center Project Tracker</a></strong></td><td>1,400+ projects with <strong>verified developer contacts, contractor bids, lifecycle stage, utility and substation data</strong></td><td><span class="pill paid">Paid, free trial</span></td><td>The only tracker found that surfaces the person who actually specs your product. Worth a trial in your top three metros</td></tr>
+      <tr><td class="nm"><strong>Hyperscaler IR pages</strong></td><td><a href="https://ir.aboutamazon.com/">Amazon</a> · <a href="https://www.microsoft.com/en-us/investor">Microsoft</a> · <a href="https://abc.xyz/investor/">Alphabet</a> · <a href="https://investor.atmeta.com/">Meta</a> · <a href="https://investor.oracle.com/">Oracle</a> · <a href="https://investors.coreweave.com/">CoreWeave</a></td><td><span class="pill free">Free</span></td><td>Capex guidance runs 4–8 quarters ahead of steel in the ground. This is your 12-month demand forecast</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout tip">
+    <h4>The product story for the sales team, in one paragraph</h4>
+    <p>A 100 MW data center carries roughly 30–60 diesel gensets with day tanks plus a bulk fuel farm — that is <strong>SPCC secondary containment, spill kits, fuel-transfer safety cans, drum storage</strong>. Add a BESS room governed by NFPA 855 (2026) — that is <strong>lithium-ion battery storage and charging safety</strong>. Add coolant, glycol and water-treatment chemicals — <strong>corrosive cabinets and containment</strong>. Add clean electronics areas — <strong>ESD control</strong>. One building touches four product families, and almost nobody is selling hazmat storage into this channel systematically.</p>
+  </div>
+
+  <h3>Industrial construction pipeline</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Source</th><th>What it gives</th><th>Access</th><th>Why you care</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong><a href="https://www.industrialinfo.com/">Industrial Info Resources</a></strong></td><td>Plant, refinery, chemical, power and manufacturing projects with stage, capex, owner and EPC contractor. Has an API</td><td><span class="pill paid">Paid, quote</span></td><td><strong>If you buy one paid database, this is the one that matches your end market.</strong> Dodge and ConstructConnect skew commercial; IIR is process-industry</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.construction.com/">Dodge Construction Network</a></strong></td><td>Project leads from pre-design through bidding; publishes the <a href="https://www.construction.com/dodge-momentum-index/">Momentum Index</a> free</td><td><span class="pill mixed">Platform paid, DMI free</span></td><td>DMI leads nonres spending by about a year and breaks out data centers explicitly</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.constructconnect.com/">ConstructConnect</a></strong></td><td>Project leads, plans, bidder lists, saved-search alerts</td><td><span class="pill paid">Paid</span></td><td>Dodge's competitor. Trial both, pick on industrial coverage in your top five states</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.cleaninvestmentmonitor.org/">Clean Investment Monitor</a></strong></td><td>Facility-level clean manufacturing investment with company, location, value, status</td><td><span class="pill free">Free, quarterly</span></td><td>Battery, EV, solar plants — heavy flammable-liquid and Li-ion users, at facility granularity</td></tr>
+      <tr><td class="nm"><strong><a href="https://map.engineered-vision.com/">Manufacturing Megaprojects Tracker</a></strong></td><td>59 megaprojects, $624.7B, with company, industry, investment, state, timeline</td><td><span class="pill free">Free</span></td><td>Curated top-of-funnel: 59 named accounts worth pursuing at the corporate level</td></tr>
+      <tr><td class="nm"><strong><a href="https://businessfacilities.com/topics/economic-development/daily-news/">Business Facilities</a> · <a href="https://www.areadevelopment.com/">Area Development</a></strong></td><td>Aggregated state and local economic development announcements</td><td><span class="pill free">Free</span></td><td>Cheapest way to read 50 states' ED press releases in one feed. Incentive announcements precede construction by 12–24 months and name company, county, investment and jobs</td></tr>
+      <tr><td class="nm"><strong>State ED newsrooms</strong></td><td><a href="https://gov.texas.gov/business">TX</a> · <a href="https://www.georgia.org/newsroom">GA</a> · <a href="https://jobsohio.com/news">OH</a> · <a href="https://www.azcommerce.com/news">AZ</a> + TN, SC, NC, IN, LA</td><td><span class="pill free">Free RSS</span></td><td>The true origin point — beats every paid database to the story</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Permits and filings — the most underused channel in the industry</h3>
+  <div class="callout tip">
+    <h4>Why this is the highest-ROI item in the whole document</h4>
+    <p>A permit application is filed months before equipment is purchased, it is public, it is free, and <strong>it names the chemicals and quantities</strong>. Nobody in industrial safety sales mines these systematically. Steps 1–3 below cost nothing but analyst time and produce a proprietary asset your competitors will not bother to build.</p>
+  </div>
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Source</th><th>What it gives</th><th>Access</th><th>How to use it</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong>EPCRA Tier II filings</strong></td><td>The literal chemical inventory of every facility: chemical, CAS, max amount on site, storage type and conditions, location within the facility</td><td><span class="pill free">Free, annual (due Mar 1)</span></td><td><strong>The single most precisely targeted list that exists for this business.</strong> A filing reporting 10,000 gal of Class IB flammable is a customer who needs cabinets, cans and containment — and you know how much. Filed to the state SERC; access varies by state. <a href="https://www.epa.gov/epcra/epcra-hazardous-chemical-inventory-reporting-general-reporting-guidance">Program guidance</a></td></tr>
+      <tr><td class="nm"><strong><a href="https://echo.epa.gov/">EPA ECHO</a></strong></td><td>Facility-level compliance across CAA, CWA, RCRA. Searchable by geography and NAICS, with bulk downloads and an API</td><td><span class="pill free">Free</span></td><td>Filter for RCRA generators + air-permitted facilities in your territory = everyone legally handling hazardous materials. Also flags spill and containment violations — the warmest possible lead</td></tr>
+      <tr><td class="nm"><strong>State air permit databases</strong></td><td>Applicant, site, permit type, issue date. Applications disclose generator count, engine size, fuel type</td><td><span class="pill free">Free</span></td><td>Virginia publishes a <a href="https://www.deq.virginia.gov/news-info/shortcuts/permits/air/issued-air-permits-for-data-centers">dedicated data center permit list</a> — it hands you the Loudoun/Henrico/Fairfax target list. <a href="https://www.tceq.texas.gov/permitting/air/bilingual/publicnotice-airpermits">TCEQ public notices</a> for Texas. A data center cannot run gensets without one</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.epa.gov/toxics-release-inventory-tri-program">EPA TRI</a></strong></td><td>Facility-level releases by chemical and NAICS</td><td><span class="pill free">Free, annual</span></td><td>Filter for solvent chemicals — toluene, xylene, MEK, methanol — and every facility on that list stores flammable liquids at scale</td></tr>
+      <tr><td class="nm"><strong>Local building permits</strong></td><td>Issuance, valuation, contractor of record, scope</td><td><span class="pill mixed">Free / aggregators paid</span></td><td>Confirms a project moved from announced to real, and names the GC to call</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Leading indicators — the release calendar</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Indicator</th><th>Release timing</th><th>What it tells you</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong><a href="https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/">ISM Manufacturing PMI</a></strong></td><td>1st business day, 10:00 ET</td><td>New Orders sub-index is the forward-looking one</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.census.gov/constructionspending">Census Construction Spending</a></strong></td><td>1st business day, 10:00 ET</td><td>Watch <strong>private manufacturing construction</strong> specifically — <a href="https://fred.stlouisfed.org/series/TLMFGCONS">TLMFGCONS on FRED</a></td></tr>
+      <tr><td class="nm"><strong><a href="https://www.federalreserve.gov/releases/g17/current/">Fed Industrial Production (G.17)</a></strong></td><td>~15th–17th, 9:15 ET</td><td>Output and capacity utilization by industry</td></tr>
+      <tr><td class="nm"><strong>Dodge Momentum Index</strong></td><td>Monthly, first week</td><td>Projects entering planning — leads nonres spending by a full year</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.aia.org/partner-aia/market-research-partnership-opportunities/aia-architecture-billings-index">AIA/Deltek ABI</a></strong></td><td>Monthly, ~3rd week</td><td>Leads nonres spending 9–12 months. Currently 41 consecutive months of contraction</td></tr>
+      <tr><td class="nm"><strong>Fastenal monthly sales</strong></td><td>Monthly 8-K</td><td>The highest-frequency free read on US industrial demand available</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout">
+    <h4>Government funding: this channel is shrinking, not growing</h4>
+    <p>Do not build a 2027 pipeline on grant announcements. DOE cancelled roughly $3.7B in May 2025 and 321 awards worth $8B+ in October 2025; $11B in unobligated IRA funds was rescinded. The <strong>CHIPS investment tax credit expires December 2026</strong> — expect a pull-forward of fab construction starts into late 2026, then a cliff. IIJA surface transportation authorization <strong>expires Sept 30, 2026</strong>.</p>
+    <p>What <em>is</em> still funded: critical minerals and rare earths, nuclear, and the Water SRFs (~$23.4B) — and water/wastewater plants store chlorine and sodium hypochlorite at scale. That's a real, funded, under-covered segment.</p>
+  </div>
+
+</section>
+
+<!-- ============ PANEL 4 ============ -->
+<section role="tabpanel" id="p4">
+
+  <h2>New markets — ranked honestly</h2>
+  <p class="lede">The test applied to each: is capital actually being spent right now, does the facility consume flammables or corrosives at scale, is there a code that forces the purchase, and can the customer pay?</p>
+
+  <ol class="rank">
+    <li><strong>Semiconductor fabs</strong> <span class="v buy">Buy</span><br>$133B in 300mm fab equipment spend for 2026, up 18%; SEMI tracks 404 fabs and lines. Fabs are the most chemical-intensive buildings in industry — photoresists and IPA (flammable cabinets), HF and sulfuric (corrosive cabinets), silane and arsine (cylinder cabinets), and eyewash at very high density because of HF exposure risk. Sell to the design-build channel — Exyte, Jacobs, DPR — not the fab owner; the EHS spec is written early.</li>
+    <li><strong>Biotech / pharma / life sciences</strong> <span class="v buy">Buy</span><br>$170B+ in announced US reshoring projects; Lilly alone has $27B in named plants with Huntsville breaking ground in 2026. Driven by tariff avoidance, which is policy-durable rather than subsidy-dependent. NFPA 45 control-area limits directly determine cabinet count per lab, and there's a large recurring replacement base in existing labs. Lowest hype-to-substance ratio on this list.</li>
+    <li><strong>Data centers</strong> <span class="v buy">Buy — under-covered</span><br>Not thought of as a hazmat market, which is exactly the opportunity. See the Demand Signals tab for the full product mapping and source list.</li>
+    <li><strong>Aerospace, defense &amp; shipbuilding</strong> <span class="v buy">Buy</span><br>~$1T defense budget with a $150B supplemental; Navy targeting 300 → 350+ ships. Shipyards consume enormous volumes of paints, solvents, thinners and welding gas — very large cabinet counts, oily waste cans, cylinder storage, dockside spill containment. Munitions contractors under pressure to double or triple output. Slow procurement is the drag.</li>
+    <li><strong>Warehousing / 3PL / e-commerce</strong> <span class="v buy">Buy — volume play</span><br>Not a growth story, a <em>code</em> story: NFPA 855 and insurer/FM requirements are writing lithium battery storage and forklift charging into the rulebook. Huge installed base, low ASP, high unit volume — and it buys through the MRO distribution channel you already own. Lowest-friction expansion here.</li>
+    <li><strong>Lithium-ion / EV / BESS</strong> <span class="v watch">Split — be precise</span><br>Two markets wearing one coat. Cell manufacturing is wobbling (KORE's 12GWh Arizona plant cancelled, FREYR's 34GWh Georgia plant cancelled, LG's Arizona LFP line paused). But BESS <em>deployment</em> set records in Q1 2026, with ~500 GWh forecast installed by 2031. Sell into deployment and charging/storage safety, not gigafactory construction.</li>
+    <li><strong>Critical minerals &amp; nuclear</strong> <span class="v watch">Watch closely</span><br>This is where federal money went when it left hydrogen: MP Materials' ~$550M DoD partnership, a $500M DOE critical-minerals funding opportunity in March 2026, Palisades restarted with SMRs under NRC review. Rare earth separation uses kerosene-based solvent extraction plus concentrated HCl and caustic — chemically intense. But it's maybe 10–30 sites nationally. Treat as a high-ASP strategic account program, not a channel play.</li>
+    <li><strong>EV / auto service &amp; fleet</strong> <span class="v watch">Hold</span><br>Real need — damaged-battery quarantine enclosures are genuine white space, since collision shops must isolate packs in non-combustible enclosures and most have no compliant solution. But the market is fragmented, low-ticket and slow. Enter through collision-repair and fleet channels rather than as a standalone campaign.</li>
+    <li><strong>Cannabis</strong> <span class="v hype">Mostly hype right now</span><br>The industry <em>shrank</em> in 2025: $29.1B retail revenue, the first year-over-year decline, and employment fell to 412,500 — the first contraction ever. Prices are below cost of production, so operators are not buying discretionary safety equipment. Rescheduling is partial and contested. The code demand is real (IFC Ch. 39, NFPA 1 Ch. 38 for C1D1 extraction rooms) but the ability to pay is not. <strong>Target new-license states only</strong> — New York and any state issuing first-round processor licenses — by monitoring state license databases rather than market-size reports.</li>
+    <li><strong>Hydrogen &amp; clean fuels</strong> <span class="v hype">Avoid for now</span><br>The clearest do-not-chase call. DOE moved to terminate all seven Regional Clean Hydrogen Hubs — the entire $8B program — within a broader sweep of roughly $24B across 659 awards. This isn't a slowdown, it's a rug-pull. Monitor cheaply; staff nothing against it. Revisit if hubs are reinstated.</li>
+  </ol>
+
+  <h3>Sources by market</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Market</th><th>Read these</th><th>Access</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong>Semiconductors</strong></td><td><a href="https://www.semi.org/en/products-services/market-data/300mm-fab-outlook">SEMI 300mm Fab Outlook</a> (the definitive fab-by-fab database) · <a href="https://semiengineering.com">Semiconductor Engineering</a> · <a href="https://newsletter.semianalysis.com/subscribe">SemiAnalysis</a> · <a href="https://www.semiconwest.org">SEMICON West</a></td><td><span class="pill mixed">SEMI paid, rest free</span></td></tr>
+      <tr><td class="nm"><strong>Pharma / labs</strong></td><td><a href="https://www.biopharmadive.com">BioPharma Dive</a> · <a href="https://ispe.org">ISPE</a> (the facility-engineering buyer) · <a href="https://www.labdesignnews.com">Lab Design News</a> (where cabinet specs get written) · <a href="https://www.tradelineinc.com">Tradeline</a> · <a href="https://www.interphex.com">INTERPHEX</a></td><td><span class="pill mixed">Mostly free</span></td></tr>
+      <tr><td class="nm"><strong>Data centers</strong></td><td><a href="https://www.datacenterfrontier.com">Data Center Frontier</a> · <a href="https://www.datacenterdynamics.com">DCD</a> · <a href="https://www.7x24exchange.org">7x24 Exchange</a> (the critical-facilities operator) · <a href="https://uptimeinstitute.com">Uptime Institute</a></td><td><span class="pill free">Free</span></td></tr>
+      <tr><td class="nm"><strong>Defense / shipbuilding</strong></td><td><a href="https://news.usni.org">USNI News</a> (best shipbuilding pipeline signal) · <a href="https://breakingdefense.com">Breaking Defense</a> · <a href="https://www.ndia.org">NDIA</a> · <a href="https://www.marinelog.com">Marine Log</a> · <a href="https://www.shipbuilders.org">Shipbuilders Council</a></td><td><span class="pill free">Free</span></td></tr>
+      <tr><td class="nm"><strong>Warehouse / 3PL</strong></td><td><a href="https://www.supplychaindive.com">Supply Chain Dive</a> · <a href="https://www.dcvelocity.com">DC Velocity</a> · <a href="https://www.mhi.org">MHI</a> · <a href="https://www.iwla.com">IWLA</a> (member directory = 3PL prospect list) · <a href="https://www.fmglobal.com">FM Global data sheets</a></td><td><span class="pill free">Free</span></td></tr>
+      <tr><td class="nm"><strong>Battery / BESS</strong></td><td><a href="https://www.energy-storage.news">Energy-Storage.news</a> · <a href="https://source.benchmarkminerals.com">Benchmark Mineral Intelligence</a> · <a href="https://www.batterytechonline.com">Battery Technology</a> · <a href="https://naatbatt.org">NAATBatt</a></td><td><span class="pill mixed">Freemium</span></td></tr>
+      <tr><td class="nm"><strong>Critical minerals / nuclear</strong></td><td><a href="https://www.energy.gov/cmei">DOE CMEI</a> (earliest signal of a new plant) · <a href="https://www.mining.com">Mining.com</a> · <a href="https://www.ans.org/news/">ANS Nuclear Newswire</a> · <a href="https://www.world-nuclear-news.org">World Nuclear News</a></td><td><span class="pill free">Free</span></td></tr>
+      <tr><td class="nm"><strong>EV service</strong></td><td><a href="https://www.fleetmaintenance.com">Fleet Maintenance</a> · <a href="https://www.autobodynews.com">Autobody News</a> · <a href="https://www.nafa.org">NAFA</a></td><td><span class="pill free">Free</span></td></tr>
+      <tr><td class="nm"><strong>Cannabis</strong></td><td><a href="https://mjbizdaily.com">MJBizDaily</a> · <a href="https://www.marijuanamoment.net">Marijuana Moment</a> · <a href="https://www.cannabissciencetech.com/view/subscribe">Cannabis Science &amp; Technology</a> · state license databases (CA DCC, NY OCM, MI CRA)</td><td><span class="pill free">Free</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout tip">
+    <h4>The one product conclusion worth acting on</h4>
+    <p>Cutting across five of the ten markets above, the strongest new product line is <strong>fire-rated lithium-ion battery charging and storage cabinets, plus damaged-battery quarantine enclosures</strong>. Warehouses, fleets, collision shops, labs, defense drone makers and data centers all need them — and NFPA 855 and insurers are increasingly <em>mandating</em> rather than suggesting them. Structurally it's the same value proposition as a flammable-liquid cabinet, which means the NFPA 30 playbook transfers.</p>
+  </div>
+
+</section>
+
+<!-- ============ PANEL 5 ============ -->
+<section role="tabpanel" id="p5">
+
+  <h2>Competitors, channel &amp; input costs</h2>
+  <p class="lede">Three things to watch here: who is consolidating around you, what your channel is doing, and what steel costs.</p>
+
+  <h3>Direct competitors</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Company</th><th>Ownership</th><th>Watch here</th><th>Why you care</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong>DENIOS SE</strong></td><td>German, private</td><td><a href="https://www.denios-us.com/">denios-us.com</a></td><td>The only competitor with comparable global breadth in hazmat storage plus containment. Their US push is a direct beachhead threat</td></tr>
+      <tr><td class="nm"><strong>asecos GmbH</strong></td><td>German, private</td><td><a href="https://www.asecos.com/">asecos.com</a></td><td>Type-90 fire-rated cabinet leader in the EU; sets the EN 14470-1 bar that leaks into global customer specs</td></tr>
+      <tr><td class="nm"><strong>New Pig</strong></td><td>Private, closely held</td><td><a href="https://www.newpig.com/">newpig.com</a></td><td>Strongest brand in absorbents and a formidable <strong>direct-to-end-user catalog engine that bypasses distribution</strong>. Your channel-conflict bellwether</td></tr>
+      <tr><td class="nm"><strong>UltraTech International</strong></td><td>Independent</td><td><a href="https://spillcontainment.com/">spillcontainment.com</a></td><td>Most patent-active US containment innovator — the top target for patent monitoring</td></tr>
+      <tr><td class="nm"><strong>ENPAC</strong></td><td>Private</td><td><a href="https://enpac.com/blog/">enpac.com</a></td><td>Berms and drum containment; an active tuck-in acquirer in your exact category</td></tr>
+      <tr><td class="nm"><strong>Securall</strong></td><td>Private (A&amp;A Sheet Metal)</td><td><a href="https://www.securallproducts.com/">securallproducts.com</a></td><td>Aggressive value-priced FM-approved cabinet alternative; watch distributor listings</td></tr>
+      <tr><td class="nm"><strong>Brady Corp (incl. Seton)</strong></td><td>NYSE: BRC</td><td><a href="https://investors.bradyid.com/">investors.bradyid.com</a></td><td>Direct competitor to the Accuform / NMC / Compliance Signs stack; quarterly calls disclose signage volume trends</td></tr>
+      <tr><td class="nm"><strong>Global Industrial</strong></td><td>NYSE: GIC</td><td><a href="https://investors.globalindustrial.com/">investors.globalindustrial.com</a></td><td>Both customer and competitor — private-label cabinets undercutting branded product through their own catalog</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout">
+    <h4>The competitive development that matters most</h4>
+    <p><strong>Watts Water Technologies (NYSE: WTS) now owns both Haws and Bradley</strong> — Bradley acquired October 2023, Haws November 2025. Watts has consolidated the US emergency eyewash and shower market and will compete with Hughes Safety with public-company capital. The upside: their <a href="https://ir.wattswater.com/">quarterly calls</a> now give you free read-through on eyewash demand, a channel you otherwise have no visibility into.</p>
+  </div>
+
+  <h3>Public companies as free market intelligence</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Company</th><th>IR</th><th>Cadence</th><th>What it reveals</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong>MSA Safety</strong> (MSA)</td><td><a href="https://investors.msasafety.com/">investors.msasafety.com</a></td><td>Quarterly</td><td>Best single proxy for industrial safety demand. Detection, fire-service and industrial PPE splits show where safety capex is going</td></tr>
+      <tr><td class="nm"><strong>Watts Water</strong> (WTS)</td><td><a href="https://ir.wattswater.com/">ir.wattswater.com</a></td><td>Quarterly</td><td>New must-watch — eyewash and shower segment commentary</td></tr>
+      <tr><td class="nm"><strong>3M</strong> (MMM)</td><td><a href="https://investors.3m.com/">investors.3m.com</a></td><td>Quarterly</td><td>Safety &amp; Industrial segment = broadest demand signal</td></tr>
+      <tr><td class="nm"><strong>Lakeland</strong> (LAKE)</td><td><a href="https://ir.lakeland.com/">ir.lakeland.com</a></td><td>Quarterly</td><td>Small-cap; earliest read on inflections in industrial protective demand</td></tr>
+      <tr><td class="nm"><strong>Bunzl</strong> (BNZL)</td><td><a href="https://www.bunzl.com/investors/">bunzl.com/investors</a></td><td>Half-yearly</td><td>Large safety-products distributor; North America commentary is a direct channel read</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Distribution channel</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Distributor</th><th>IR</th><th>Cadence</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong>Fastenal</strong> (FAST)</td><td><a href="https://investor.fastenal.com/">investor.fastenal.com</a></td><td><strong>Monthly</strong> + quarterly</td><td>Publishes monthly net sales via 8-K. Monthly daily-sales-rate is your leading indicator</td></tr>
+      <tr><td class="nm"><strong>W.W. Grainger</strong> (GWW)</td><td><a href="https://invest.grainger.com/">invest.grainger.com</a></td><td>Quarterly</td><td>Largest single customer channel. High-Touch vs. Endless Assortment split matters for SKU strategy. <em>Note: quarterly only — Grainger discontinued monthly reporting years ago</em></td></tr>
+      <tr><td class="nm"><strong>MSC Industrial</strong> (MSM)</td><td><a href="https://investor.mscdirect.com/">investor.mscdirect.com</a></td><td>Quarterly</td><td>Metalworking-weighted; earliest read on manufacturing softness</td></tr>
+      <tr><td class="nm"><strong>Applied Industrial</strong> (AIT)</td><td><a href="https://ir.applied.com/">ir.applied.com</a></td><td>Quarterly</td><td>Strong end-market vertical detail — chemical, food, metals</td></tr>
+      <tr><td class="nm"><strong>DXP Enterprises</strong> (DXPE)</td><td><a href="https://ir.dxpe.com/">ir.dxpe.com</a></td><td>Quarterly</td><td>Oil/gas and chemical exposure = your flammable-storage end markets</td></tr>
+      <tr><td class="nm"><strong>Vallen</strong></td><td>Private (Nautic Partners)</td><td>—</td><td>Pure-play safety distributor and a key channel. Watch for a Nautic exit — a new owner changes your terms</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout">
+    <h4>Live channel change — audit this now</h4>
+    <p><strong>Evergreen Supply Network is dissolving</strong> (announced May 26, 2026). Eighteen of roughly thirty members moved to Sphere One on May 13, 2026; others are going to NetPlus and AD. <strong>Audit any Evergreen-linked rebate and program agreements</strong> — they are being redirected to groups where your terms may differ. Establish a relationship with Sphere One if you aren't already a supplier.</p>
+  </div>
+
+  <h3>Steel &amp; tariffs — your #1 COGS driver</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Source</th><th>Cadence</th><th>Access</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong><a href="https://www.steelmarketupdate.com/">Steel Market Update</a></strong></td><td>Daily/weekly</td><td><span class="pill mixed">Freemium</span></td><td>Best value. Price ranges, mill announcements. <strong>Context: Nucor raised spot HR three times in six weeks through August 2026; the spot market is tight and costs are rising into 2H26 — get price increases out ahead of it</strong></td></tr>
+      <tr><td class="nm"><strong><a href="http://www.steelbenchmarker.com/">SteelBenchmarker</a></strong></td><td>Bi-weekly</td><td><span class="pill free">Free</span></td><td>Free published HRC and plate reference prices — best zero-cost baseline</td></tr>
+      <tr><td class="nm"><strong>CME HRC futures</strong></td><td>Real-time</td><td><span class="pill free">Free delayed</span></td><td>The forward curve is the market's own 6–12 month cost forecast. Use it to time hedges and price increases</td></tr>
+      <tr><td class="nm"><strong>Mill IR pages</strong></td><td>On announcement</td><td><span class="pill free">Free</span></td><td>Nucor, Steel Dynamics, Cleveland-Cliffs — mill price announcements move before the indices do</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.strtrade.com/trade-news-resources/tariff-actions-resources/section-232-tariffs-on-steel-aluminum">Sandler Travis Section 232 tracker</a></strong></td><td>Continuous</td><td><span class="pill free">Free</span></td><td>Best plain-English running summary. Pair with the <a href="https://www.bis.gov/about-bis/bis-leadership-and-offices/SIES/section-232-investigations/section-232-steel-aluminum">BIS authoritative page</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout tip">
+    <h4>Tariffs are currently a weapon, not just a cost</h4>
+    <p>Section 232 now runs 50% on articles made almost entirely of steel, 25% on derivative articles, and a <strong>10% tier for products with ≥85% US melted-and-poured steel</strong> — a threshold lowered from 95% on June 1, 2026. With roughly 80% of production in-house and a Made-in-USA position already marketed, the domestic footprint is a competitive weapon against DENIOS and asecos, both importing from Germany at the higher tiers.</p>
+    <p><strong>Live action item:</strong> on Aug 6, 2026, BIS proposed adding 14 more derivative articles to the 232 list, including welding machine parts and fire extinguishers. Metal safety cabinets sit squarely in the derivative-inclusion crosshairs. File comments in the BIS inclusions process and model a 25% derivative tariff on imported steel components.</p>
+  </div>
+
+  <h3>Patent &amp; product-launch monitoring</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Source</th><th>Access</th><th>How to use it</th></tr></thead>
+    <tbody>
+      <tr><td class="nm"><strong><a href="https://www.approvalguide.com/">FM Approval Guide</a></strong></td><td><span class="pill free">Free</span></td><td>Search classes <strong>6050</strong> (containers) and <strong>6051</strong> (cabinets). New competitor listings appear here before their marketing does — and it confirms who actually holds approvals versus who claims compliance</td></tr>
+      <tr><td class="nm"><strong><a href="https://productiq.ulprospector.com/en">UL Product iQ</a></strong></td><td><span class="pill free">Free w/ account</span></td><td>UL 1275 and UL 30 listings — same early-warning function as FM</td></tr>
+      <tr><td class="nm"><strong><a href="https://patents.google.com/">Google Patents alerts</a></strong></td><td><span class="pill free">Free</span></td><td>Standing weekly alerts on assignees UltraTech, New Pig, DENIOS, asecos, ENPAC, Securall, Vestil, Brady; plus CPC classes B65D 90/24 and A62C. Cheapest early warning on competitor roadmaps</td></tr>
+      <tr><td class="nm"><strong><a href="https://tmsearch.uspto.gov/">USPTO trademark search</a></strong></td><td><span class="pill free">Free</span></td><td>New trademark filings reveal product names <strong>months before launch</strong>. Highest signal, lowest cost on this list</td></tr>
+      <tr><td class="nm"><strong><a href="https://www.cpsc.gov/Recalls">CPSC recalls</a></strong></td><td><span class="pill free">RSS</span></td><td>Relevant for smoking receptacles and any consumer-channel SKUs</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>M&amp;A and PE coverage</h3>
+  <ul class="plain">
+    <li><strong><a href="https://www.mdm.com/">MDM</a></strong> — quarterly distribution M&amp;A reports; broke the Evergreen dissolution story. The best source for this industry.</li>
+    <li><strong><a href="https://www.inddist.com/mergers-acquisitions/">Industrial Distribution M&amp;A</a></strong> — best free deal feed; catches small tuck-ins others miss.</li>
+    <li><strong><a href="https://www.pehub.com/">PE Hub</a></strong> — broke both the 2025 Justrite sale-process story and the Global Spill acquisition. Watch it for news about your own sponsor.</li>
+    <li><strong><a href="https://www.axios.com/newsletters/pro-rata">Axios Pro Rata</a></strong> — free daily PE digest; catches Audax fund news.</li>
+  </ul>
+
+</section>
+
+<!-- ============ PANEL 6 ============ -->
+<section role="tabpanel" id="p6">
+
+  <h2>Live watchlist — August 2026</h2>
+  <p class="lede">Seven items that are actively moving right now and touch revenue directly. These are the standing agenda for the first several editions of the newsletter.</p>
+
+  <div class="callout">
+    <h4>1 · OSHA proposes to delete the Safety Color Code (29 CFR 1910.144)</h4>
+    <p>Docket <strong>OSHA-2025-0009</strong>, RIN 1218-AD50. The proposal would remove 1910.144 entirely — <strong>including the requirement that safety cans and portable flammable-liquid containers be painted red</strong>. OSHA's rationale is that it has cited the standard about four times a year since 2012.</p>
+    <p>Removing it doesn't kill the market — NFPA 30, insurers, FM and customer specs still drive it — but it removes a compliance floor and opens the door to unbranded import substitution on price. <strong>ISEA has formally urged OSHA to retain the standard.</strong> Virtual hearings on the deregulatory package begin Aug 19, 2026; confirm whether this item is on the docket and whether Justrite or ISEA is testifying.</p>
+  </div>
+
+  <div class="callout">
+    <h4>2 · The broader OSHA deregulatory package — hearings start Aug 19, 2026</h4>
+    <p>Roughly 25 proposals to rescind or narrow substance-specific standards (benzene, methylene chloride, formaldehyde, lead, asbestos, EtO, cadmium), plus a General Duty Clause limitation. Federal Register notices ran July 22 and 28, 2026 — the package is moving.</p>
+    <p>The second-order effect matters more than the first: state plans, especially CA, WA, OR and MI, will not follow. That <strong>increases regulatory fragmentation and pushes multi-state customers to standardize on the strictest spec</strong> — likely neutral-to-positive on premium SKUs, negative on commodity compliance volume.</p>
+  </div>
+
+  <div class="callout note">
+    <h4>3 · NFPA 855 (2026) and NFPA 30 (2027) are both published</h4>
+    <p>NFPA 855's 2026 edition expands hazard mitigation analysis, large-scale fire testing and emergency planning for energy storage — landing exactly on top of the data center and BESS buildout. The codes are consolidating around <strong>fire-rated enclosure + containment + monitoring</strong> for battery storage, which is structurally the same value proposition as a flammable-liquid cabinet. NFPA 30's 2027 edition is out; diff Chapter 9 against the prior edition for anything touching cabinet capacity or construction.</p>
+  </div>
+
+  <div class="callout note">
+    <h4>4 · EPA delayed the CWA Hazardous Substance Facility Response Plan rule</h4>
+    <p>40 CFR 118 was the biggest expansion of secondary-containment and worst-case-discharge planning beyond oil in a decade. The March 2026 delay pushes out a demand wave for berms, sumps and spill-response kits. <strong>Track the new compliance date — that date is a revenue milestone.</strong> Separately, the RMP rollback proposed in February 2026 is not final, so the 2027 and 2028 compliance obligations remain legally live for customers today.</p>
+  </div>
+
+  <div class="callout">
+    <h4>5 · Section 232 derivative-article expansion, proposed Aug 6, 2026</h4>
+    <p>BIS proposed adding 14 more derivative articles including welding machine parts and fire extinguishers. Metal safety cabinets and containment products are adjacent. Model a 25% derivative tariff on imported steel components and file comments in the inclusions process. Meanwhile steel spot prices are climbing — three Nucor increases in six weeks.</p>
+  </div>
+
+  <div class="callout note">
+    <h4>6 · Buying-group realignment</h4>
+    <p>Evergreen Supply Network is dissolving; members are moving to Sphere One, NetPlus and AD. Audit affected rebate and program agreements now.</p>
+  </div>
+
+  <div class="callout note">
+    <h4>7 · PHMSA published 16 final hazmat rules on Aug 4, 2026</h4>
+    <p>HM-268A through HM-268P, most effective Sept 3. Directly relevant: HM-268C increases lithium-battery quantities allowed as materials of trade; HM-268B changes limited-quantity marks; HM-268F/G cover special-permit packagings. Also watch RIN 2137-AG18, streamlining intermediate bulk container requirements — that one touches your bulk-container adjacency.</p>
+  </div>
+
+  <h2>Setup checklist — one afternoon of work</h2>
+  <ol class="rank">
+    <li><strong>RSS reader</strong> — add the five OSHA XML feeds, three Federal Register agency feeds, and keyword-scoped FR feeds for "flammable," "secondary containment," "lithium battery."</li>
+    <li><strong>Regulations.gov account</strong> — subscribe to dockets OSHA-2025-0009, OSHA-2021-0009, OSHA-2007-0073, plus the EPA RMP and PHMSA HM-215Q dockets.</li>
+    <li><strong>Email subscriptions</strong> — OSHA QuickTakes, PHMSA GovDelivery, EPA HQ newsroom, Cal/OSHA Standards Board list, MIOSHA GovDelivery, NFPA Network, ISEA.</li>
+    <li><strong>Free accounts</strong> — UL CSDS (watch UL 1275, 30, 1313, 9540A), ICC cdpACCESS, DCD, UL Product iQ.</li>
+    <li><strong>Newsletters</strong> — the eleven on the Daily Read tab, plus AIHA membership for the Synergist Weekly and NSC membership for OSHA Up To Date.</li>
+    <li><strong>Standing alerts</strong> — Google Patents on eight competitor assignees; USPTO trademark watch; Google Alerts on <em>"[contractor name]" + "data center" + "awarded"</em>.</li>
+    <li><strong>Calendar</strong> — monthly: Reginfo OMB pending review, Cal/OSHA board agenda, Fastenal sales release. Quarterly: FM standards library, NFPA 30/400/855 pages, hyperscaler earnings. Semiannual: Unified Agenda.</li>
+    <li><strong>Assign an owner.</strong> One analyst triages daily and escalates to you weekly with a one-page "what changed / what it means for demand."</li>
+  </ol>
+
+</section>
+
+<footer>
+  <p>Compiled August 14, 2026 from primary sources. Regulatory status, code editions and market data verified at time of writing; re-confirm anything load-bearing before acting on it. Ownership and financial details on privately held competitors are flagged where unverified.</p>
+</footer>
+
+</div>
+
+<script>
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.navrow button'));
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tabs.forEach(function(b){ b.setAttribute('aria-selected','false'); });
+      btn.setAttribute('aria-selected','true');
+      document.querySelectorAll('section[role="tabpanel"]').forEach(function(s){ s.classList.remove('on'); });
+      document.getElementById(btn.dataset.t).classList.add('on');
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+</script>
+</body>
+</html>

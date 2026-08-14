@@ -1,0 +1,312 @@
+# =============================================================================
+# The Justrite Daily — source configuration
+# =============================================================================
+# This file drives the whole newsletter. Edit it to add/remove feeds or tune
+# how items are sorted into sections. No code changes needed.
+#
+#   feeds:        the machine-readable sources that are polled each edition
+#   sections:     the six recurring newsletter sections + their keywords
+#   highlights:   revenue-critical phrases that promote an item to "Top signals"
+#
+# Every feed was reachability-tested (free, no login) before being added.
+# A feed that goes dead is skipped gracefully; it never breaks a build.
+# =============================================================================
+
+settings:
+  # How far back to look for items each edition. Bi-weekly cadence + some slow
+  # feeds -> a 30-day window keeps sections populated without going stale.
+  window_days: 30
+  # Federal Register (rules) is sparse, so it gets a wider look-back.
+  rules_window_days: 60
+  # Max items rendered per section (top-scored win).
+  max_per_section: 12
+  # Max items in the "Top signals this edition" block.
+  max_highlights: 7
+  # Requests use this UA so publishers serve the feed rather than a bot wall.
+  user_agent: "Mozilla/5.0 (compatible; JustriteDailyBot/1.0; +newsletter)"
+  request_timeout: 25
+
+# -----------------------------------------------------------------------------
+# FEEDS
+# -----------------------------------------------------------------------------
+# type: rss              -> standard RSS/Atom, parsed with feedparser
+# type: federalregister  -> FederalRegister.gov JSON API (agency + optional term)
+# default_section        -> section this feed feeds unless keywords say otherwise
+# -----------------------------------------------------------------------------
+feeds:
+
+  # ---- Regulatory: the demand generator -------------------------------------
+  - name: "Federal Register — OSHA"
+    type: federalregister
+    agency: occupational-safety-and-health-administration
+    default_section: rules
+
+  - name: "Federal Register — EPA (containment/spill)"
+    type: federalregister
+    agency: environmental-protection-agency
+    term: "containment OR spill OR SPCC OR hazardous substance"
+    default_section: rules
+
+  - name: "Federal Register — PHMSA (hazmat)"
+    type: federalregister
+    agency: pipeline-and-hazardous-materials-safety-administration
+    default_section: rules
+
+  - name: "Federal Register — Section 232 steel/aluminum"
+    type: federalregister
+    agency: industry-and-security-bureau
+    term: "steel OR aluminum OR derivative OR 232"
+    default_section: cost
+
+  - name: "OSHA — Federal Register notices"
+    type: rss
+    url: "https://www.osha.gov/laws-regs/federalregisters.xml"
+    default_section: rules
+
+  # ---- Enforcement: the sales-trigger list ----------------------------------
+  - name: "OSHA — News releases (citations)"
+    type: rss
+    url: "https://www.osha.gov/news/newsreleases.xml"
+    default_section: citations
+
+  # ---- Where the buildings are going ----------------------------------------
+  - name: "Manufacturing Dive"
+    type: rss
+    url: "https://www.manufacturingdive.com/feeds/news/"
+    default_section: buildings
+
+  - name: "Construction Dive"
+    type: rss
+    url: "https://www.constructiondive.com/feeds/news/"
+    default_section: buildings
+
+  - name: "Data Center Dynamics"
+    type: rss
+    url: "https://www.datacenterdynamics.com/rss/"
+    default_section: buildings
+
+  - name: "Supply Chain Dive"
+    type: rss
+    url: "https://www.supplychaindive.com/feeds/news/"
+    default_section: buildings
+
+  # ---- Emerging end markets -------------------------------------------------
+  - name: "Energy-Storage.news (BESS / NFPA 855)"
+    type: rss
+    url: "https://www.energy-storage.news/feed/"
+    default_section: markets
+
+  - name: "BioPharma Dive (pharma reshoring)"
+    type: rss
+    url: "https://www.biopharmadive.com/feeds/news/"
+    default_section: markets
+
+  - name: "USNI News (defense / shipbuilding)"
+    type: rss
+    url: "https://news.usni.org/feed"
+    default_section: markets
+
+  - name: "Mining.com (critical minerals)"
+    type: rss
+    url: "https://www.mining.com/feed/"
+    default_section: markets
+
+  # ---- General industry safety press ----------------------------------------
+  - name: "ISHN (high-hazard workplaces)"
+    type: rss
+    url: "https://www.ishn.com/rss/topic/2686-latest-news"
+    default_section: rules
+
+# -----------------------------------------------------------------------------
+# SECTIONS  — order here is render order. Keywords decide where items land.
+# An item is scored against every section; it goes to its best match, with a
+# small bonus toward its feed's default_section as a tie-breaker.
+# -----------------------------------------------------------------------------
+sections:
+  - id: rules
+    title: "What changed in the rules"
+    dek: "New OSHA / EPA / PHMSA filings, NFPA code cycles and state-plan moves. Watch the rule and you see the order months early."
+    keywords:
+      - osha
+      - epa
+      - phmsa
+      - nfpa
+      - rulemaking
+      - proposed rule
+      - final rule
+      - notice of proposed
+      - comment period
+      - standard
+      - interpretation
+      - "1910"
+      - "40 cfr"
+      - spcc
+      - rcra
+      - rmp
+      - risk management program
+      - deregulat
+      - rescind
+      - hm-268
+      - hm-215
+      - cal/osha
+      - regulation
+      - compliance date
+      - hazcom
+      - flammable liquid
+
+  - id: citations
+    title: "Who got cited"
+    dek: "OSHA enforcement actions — a sales-trigger list. Named citations route to reps by industry."
+    keywords:
+      - cited
+      - citation
+      - penalt
+      - fined
+      - violation
+      - willful
+      - serious violation
+      - inspection
+      - settlement
+      - hazard
+      - fatality
+      - amputation
+      - repeat violation
+
+  - id: buildings
+    title: "Where the buildings are going"
+    dek: "New data centers, fabs, plants and warehouses — every one needs chemical storage, containment and safety equipment."
+    keywords:
+      - data center
+      - hyperscale
+      - factory
+      - fab
+      - plant
+      - facility
+      - gigafactory
+      - warehouse
+      - distribution center
+      - groundbreaking
+      - breaks ground
+      - expansion
+      - campus
+      - megaproject
+      - construction
+      - invest
+      - billion
+      - million
+      - capex
+      - permit
+      - build
+      - opening
+      - megawatt
+      - "mw"
+
+  - id: competitors
+    title: "Competitor & channel"
+    dek: "Who is consolidating around you, and what your distribution channel is doing."
+    keywords:
+      - denios
+      - asecos
+      - new pig
+      - ultratech
+      - enpac
+      - securall
+      - brady
+      - global industrial
+      - justrite
+      - fastenal
+      - grainger
+      - msc industrial
+      - vallen
+      - bunzl
+      - msa safety
+      - watts water
+      - distributor
+      - distribution
+      - buying group
+      - acquisition
+      - acquires
+      - merger
+      - private label
+      - rebate
+      - m&a
+
+  - id: cost
+    title: "Cost & tariff watch"
+    dek: "Steel is your #1 COGS line. Mill moves and Section 232 changes hit margin before they hit the index."
+    keywords:
+      - steel
+      - tariff
+      - section 232
+      - hot-rolled
+      - hrc
+      - mill
+      - nucor
+      - steel dynamics
+      - cleveland-cliffs
+      - price increase
+      - aluminum
+      - import duty
+      - cogs
+      - raw material
+      - anti-dumping
+
+  - id: markets
+    title: "Emerging markets"
+    dek: "The adjacent end markets where capital is actually being spent and code forces the purchase."
+    keywords:
+      - semiconductor
+      - fab
+      - chip
+      - biotech
+      - pharma
+      - life sciences
+      - battery
+      - bess
+      - energy storage
+      - lithium
+      - nuclear
+      - smr
+      - reactor
+      - critical mineral
+      - rare earth
+      - hydrogen
+      - cannabis
+      - defense
+      - shipbuilding
+      - shipyard
+      - aerospace
+      - electric vehicle
+      - " ev "
+
+# -----------------------------------------------------------------------------
+# HIGHLIGHTS — phrases that make an item revenue-critical. Any hit promotes the
+# item into "Top signals this edition" and stars it inside its section.
+# Drawn straight from the Live Watchlist in the source stack.
+# -----------------------------------------------------------------------------
+highlights:
+  - nfpa 30
+  - nfpa 855
+  - nfpa 400
+  - lithium
+  - flammable
+  - secondary containment
+  - spcc
+  - "40 cfr 118"
+  - safety color code
+  - data center
+  - section 232
+  - deregulat
+  - eyewash
+  - hm-268
+  - denios
+  - asecos
+  - new pig
+  - ultratech
+  - justrite
+  - fastenal
+  - willful
+  - repeat violation
+  - gigafactory
+  - semiconductor
+  - rare earth
